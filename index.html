@@ -824,6 +824,38 @@ nav{background:rgba(7,11,24,.94);border-bottom-color:rgba(148,163,184,.16);box-s
 @media(max-width:1000px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.skills-grid{grid-template-columns:1fr;gap:.85rem}.skill-panel{min-height:0;padding:1.15rem}.skill-panel:nth-child(n){animation-delay:0ms}}
 @media(prefers-reduced-motion:reduce){.skill-panel{animation:none;transition:none}.skill-panel:hover{transform:none}}
+/* NEXUS 2026 — complete visual refresh */
+:root{--bg:#080b16;--text:#f5f7ff;--muted:#b7c2d7;--muted2:#91a0b9;--purple:#7857ff;--purple2:#a78bfa;--cyan:#0891b2;--cyan2:#67e8f9;--line:rgba(148,163,184,.18)}
+html{scroll-padding-top:6rem}
+body{background:#080b16;background-image:radial-gradient(ellipse at 8% 8%,rgba(99,58,190,.17),transparent 34%),radial-gradient(ellipse at 92% 42%,rgba(8,145,178,.11),transparent 32%),linear-gradient(180deg,#080b16,#0a1020 55%,#080b16);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.14;background-image:linear-gradient(rgba(148,163,184,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+nav{left:50%;right:auto;top:14px;transform:translateX(-50%);width:min(calc(100% - 36px),1380px);padding:.78rem 1.25rem;border:1px solid rgba(148,163,184,.2);border-radius:16px;background:rgba(8,12,25,.84);box-shadow:0 12px 40px rgba(0,0,0,.28);backdrop-filter:blur(22px) saturate(150%)}
+.nav-links{gap:clamp(.65rem,1.4vw,1.35rem)}.nav-links a{font-size:.64rem;letter-spacing:.075em}.nav-cta{border-radius:9px;padding:.55rem .9rem}
+main{width:min(100% - 64px,1240px);max-width:1240px;padding:7.2rem 0 4rem}
+.sec{padding:clamp(3.6rem,6vw,5.5rem) 0;scroll-margin-top:5.8rem}.sec:not(#home){border-top:1px solid rgba(148,163,184,.1)}
+.sh{margin-bottom:1.8rem}.st{font-size:.62rem;letter-spacing:.26em;color:#7ddff2}.sh h2{font-size:clamp(2rem,4.1vw,3.35rem);letter-spacing:-.045em;line-height:1.02}.sh h2 em{background:linear-gradient(100deg,#b6a2ff,#70e4f5);-webkit-background-clip:text;background-clip:text}
+.hero-wrap{grid-template-columns:minmax(0,1.35fr) minmax(310px,.75fr);gap:clamp(2rem,5vw,5rem);min-height:calc(100svh - 8.2rem);padding:1.2rem 0 2.5rem}
+.profile-outer{width:106px;height:106px}.hero-name{font-size:clamp(2.8rem,6vw,5.5rem);line-height:.94;letter-spacing:-.06em;max-width:850px}.hero-desc{font-size:.98rem;line-height:1.85;max-width:650px;color:#bdc8dc}
+.hero-btns{gap:.8rem;margin-bottom:1.8rem}.btn-primary,.btn-ghost{min-height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;padding:.72rem 1.25rem}.soc-card{padding:.62rem .9rem;border-radius:10px}
+.sc{border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,rgba(21,29,51,.88),rgba(12,19,35,.88));padding:1.05rem;min-height:110px;box-shadow:0 10px 28px rgba(0,0,0,.13);transition:transform .3s,border-color .3s,box-shadow .3s}.sc:hover{transform:translateY(-4px);border-color:rgba(103,232,249,.4);box-shadow:0 14px 32px rgba(0,0,0,.22),0 0 22px rgba(34,211,238,.08)}
+.gc,.hof-card,.prj,.ctf-card,.clk,.term{border-color:var(--line);background:linear-gradient(145deg,rgba(19,27,48,.91),rgba(11,18,34,.88));box-shadow:0 12px 34px rgba(0,0,0,.15)}
+.gc{border-radius:20px}.gc:hover,.hof-card:hover,.prj:hover,.ctf-card:hover,.clk:hover{border-color:rgba(125,211,252,.43);box-shadow:0 22px 48px rgba(0,0,0,.28),0 0 28px rgba(124,58,237,.1);transform:translateY(-5px)}
+.gc-inner{padding:1.55rem}.hof-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}.hof-card{border-radius:18px;padding:1.35rem;transition:transform .35s,border-color .35s,box-shadow .35s}
+.hof-card::after,.prj::after,.ctf-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(420px circle at var(--spot-x,50%) var(--spot-y,0%),rgba(139,92,246,.13),transparent 52%);transition:opacity .3s}.hof-card:hover::after,.prj:hover::after,.ctf-card:hover::after{opacity:1}
+.hof-top,.hof-badge-row,.hof-desc,.hof-btn,.cert-tabs,.cert-panel{position:relative;z-index:1}.hof-desc{font-size:.79rem;line-height:1.85}.hof-intro{max-width:800px;margin-bottom:1.8rem;font-size:.94rem;line-height:1.85;color:#bac6db}
+.ag,.cg{gap:1.5rem}.term{border-radius:18px}.at p,.ci p{font-size:.94rem;line-height:1.9;color:#bac6db}.ii{border:1px solid var(--line);border-radius:12px;background:rgba(18,27,47,.72);padding:.8rem}
+.prj-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}.prj{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:1.55rem;min-height:250px;transition:transform .35s,border-color .35s,box-shadow .35s}.prj.ft{background:linear-gradient(140deg,rgba(54,38,105,.62),rgba(12,23,43,.95) 65%)}.pt{font-size:1.35rem;letter-spacing:-.03em}.pd2{font-size:.86rem;line-height:1.8;color:#b7c4d9}.pl{position:relative;z-index:2;display:inline-flex;margin-top:.45rem}
+.highlight-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}.highlight-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:205px;padding:1.25rem;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(20,29,52,.92),rgba(11,18,34,.9));transition:transform .3s,border-color .3s,box-shadow .3s}.highlight-card:hover{transform:translateY(-5px);border-color:rgba(103,232,249,.42);box-shadow:0 16px 38px rgba(0,0,0,.25),0 0 25px rgba(124,58,237,.1)}.highlight-icon{font-size:1.45rem;margin-bottom:1rem}.highlight-label{font:700 .95rem var(--font);color:#f5f7ff;margin-bottom:.5rem}.highlight-card p{font-size:.78rem;line-height:1.7;color:#aebbd0}.highlight-card a{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:1rem;color:#83e5f5;font:600 .65rem var(--mono);text-decoration:none}
+.hero-snapshot .gc-inner{padding:1.55rem}.snapshot-top{display:flex;align-items:center;gap:.6rem;margin-bottom:1.4rem}.snapshot-top .card-title{margin:0;font:600 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#b8c6dc}.snapshot-pulse{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 12px rgba(52,211,153,.8)}.snapshot-code{margin-left:auto;color:#7f91ae;font:500 .56rem var(--mono);letter-spacing:.1em}
+.snapshot-lead{font:800 clamp(1.55rem,2.5vw,2.2rem)/1.1 var(--font);letter-spacing:-.05em;color:#f7f8ff;margin-bottom:1.25rem}.snapshot-lead em{font-style:normal;background:linear-gradient(100deg,#b8a6ff,#70e6f5);-webkit-background-clip:text;background-clip:text;color:transparent}.snapshot-tags{display:flex;flex-wrap:wrap;gap:.48rem}.snapshot-tags span{padding:.48rem .62rem;border:1px solid rgba(148,163,184,.18);border-radius:8px;background:rgba(148,163,184,.06);font:500 .58rem var(--mono);color:#c4d0e3}
+.snapshot-divider{height:1px;background:linear-gradient(90deg,rgba(167,139,250,.5),rgba(103,232,249,.18),transparent);margin:1.3rem 0}.snapshot-meta{display:flex;justify-content:space-between;gap:.8rem;margin-top:.65rem;font-size:.68rem}.snapshot-meta span{font:500 .55rem var(--mono);letter-spacing:.1em;color:#8293ae}.snapshot-meta strong{font-weight:600;color:#dce7f7;text-align:right}.secondary-snapshot{margin-top:1rem}.workflow-line{display:flex;align-items:center;gap:.85rem;padding:.55rem 0;border-top:1px solid rgba(148,163,184,.1);font-size:.76rem;color:#c5d0e2}.workflow-line span{font:500 .6rem var(--mono);color:#82dfee}
+.ctf-header-row{gap:1rem;align-items:end}.ctf-tabs{display:flex;flex-wrap:wrap;gap:.4rem}.ctf-tab{border:1px solid var(--line);border-radius:8px;background:rgba(148,163,184,.06);color:#b9c6da;padding:.48rem .7rem;font:500 .62rem var(--mono);transition:all .2s}.ctf-tab.active,.ctf-tab:hover{border-color:rgba(103,232,249,.5);color:#a5f3fc;background:rgba(8,145,178,.13)}
+.clk{border-radius:14px;padding:1rem 1.1rem}.cf{padding:1.35rem;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(19,27,48,.92),rgba(11,18,34,.9))}.fi,.ftx{border-radius:11px;min-height:48px}.ftx{min-height:150px}
+footer{border-top:1px solid var(--line);background:rgba(6,10,20,.65);padding:1.7rem max(32px,calc((100% - 1240px)/2))}footer .ft-text{color:#9aa9c1}#nexus-back-top{backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media(max-width:1050px){.hero-wrap{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:1.6rem}.hof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.highlight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-links{gap:.65rem}}
+@media(max-width:760px){nav{top:8px;width:calc(100% - 20px);padding:.7rem .85rem}main{width:calc(100% - 36px);padding-top:6.2rem}.hero-wrap{grid-template-columns:1fr;min-height:0;gap:1.5rem}.hero-right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.secondary-snapshot{margin-top:0}.hero-name{font-size:clamp(2.65rem,10vw,4.4rem)}.prj-g{grid-template-columns:1fr}.ctf-header-row{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){main{width:calc(100% - 28px)}.hero-right,.hof-grid,.highlight-grid{grid-template-columns:1fr}.profile-section{gap:1.15rem}.profile-outer{width:88px;height:88px}.hero-desc{font-size:.9rem}.hero-btns{display:grid;grid-template-columns:1fr 1fr}.hero-btns .btn-primary{grid-column:1/-1}.soc-row{gap:.4rem}.soc-card{font-size:.57rem;padding:.55rem .7rem}.stats-bar{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sec{padding:3.4rem 0}.sh{margin-bottom:1.4rem}.gc-inner{padding:1.15rem}.cg{grid-template-columns:1fr}.cf{padding:1rem}footer{padding:1.4rem}}
+@media(prefers-reduced-motion:reduce){body::after{display:none}.highlight-card,.prj,.hof-card,.sc,.skill-panel{transition:none!important;animation:none!important}.highlight-card:hover,.prj:hover,.hof-card:hover,.sc:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -889,19 +921,19 @@ nav{background:rgba(7,11,24,.94);border-bottom-color:rgba(148,163,184,.16);box-s
     <div class="soc-section">
       <div class="soc-label">Find me on</div>
       <div class="soc-row">
-        <a href="https://github.com/PradyumnTiwareNexus" target="_blank" class="soc-card soc-gh">
+        <a href="https://github.com/PradyumnTiwareNexus" target="_blank" rel="noopener noreferrer" class="soc-card soc-gh">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
           <span>GitHub</span>
         </a>
-        <a href="https://x.com/pradyumnTiwari0" target="_blank" class="soc-card soc-x">
+        <a href="https://x.com/pradyumnTiwari0" target="_blank" rel="noopener noreferrer" class="soc-card soc-x">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           <span>X / Twitter</span>
         </a>
-        <a href="https://www.linkedin.com/in/pradyumn-tiwarinexus-b270561b1/" target="_blank" class="soc-card soc-li">
+        <a href="https://www.linkedin.com/in/pradyumn-tiwarinexus-b270561b1/" target="_blank" rel="noopener noreferrer" class="soc-card soc-li">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           <span>LinkedIn</span>
         </a>
-        <a href="https://pradyumntiwarenexus.medium.com/" target="_blank" class="soc-card soc-md">
+        <a href="https://pradyumntiwarenexus.medium.com/" target="_blank" rel="noopener noreferrer" class="soc-card soc-md">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
           <span>Medium</span>
         </a>
@@ -920,36 +952,18 @@ nav{background:rgba(7,11,24,.94);border-bottom-color:rgba(148,163,184,.16);box-s
     </div>
   </div>
 
-  <!-- Right Column -->
-  <div class="hero-right rev">
-    <div class="gc">
-      <div class="gc-inner">
-        <div class="card-title">Top Vulnerabilities Found</div>
-        <div class="vl">
-          <div class="vr"><span class="vn">IDOR</span><div class="vbb"><div class="vbf" style="width:0" data-w="95%"></div></div><span class="vc">15+</span></div>
-          <div class="vr"><span class="vn">XSS</span><div class="vbb"><div class="vbf" style="width:0" data-w="81%"></div></div><span class="vc">12+</span></div>
-          <div class="vr"><span class="vn">SQL Injection</span><div class="vbb"><div class="vbf" style="width:0" data-w="67%"></div></div><span class="vc">10+</span></div>
-          <div class="vr"><span class="vn">Broken Access</span><div class="vbb"><div class="vbf" style="width:0" data-w="53%"></div></div><span class="vc">8+</span></div>
-          <div class="vr"><span class="vn">Open Redirect</span><div class="vbb"><div class="vbf" style="width:0" data-w="40%"></div></div><span class="vc">6+</span></div>
-          <div class="vr"><span class="vn">SSRF</span><div class="vbb"><div class="vbf" style="width:0" data-w="33%"></div></div><span class="vc">5+</span></div>
-          <div class="vr"><span class="vn">LFI</span><div class="vbb"><div class="vbf" style="width:0" data-w="21%"></div></div><span class="vc">3+</span></div>
-          <div class="vr"><span class="vn">RCE</span><div class="vbb"><div class="vbf" style="width:0" data-w="13%"></div></div><span class="vc">2+</span></div>
-          <div class="vr"><span class="vn">XXE</span><div class="vbb"><div class="vbf" style="width:0" data-w="7%"></div></div><span class="vc">1+</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="gc">
-      <div class="gc-inner">
-        <div class="card-title">Bug Bounty Platforms</div>
-        <div class="pg">
-          <div class="pb"><div class="pd gr"></div><div><div class="pbn">HackTheBox</div><span class="pbr">Pwned</span></div></div>
-          <div class="pb"><div class="pd pu"></div><div><div class="pbn">Bugcrowd</div><span class="pbr">Researcher</span></div></div>
-          <div class="pb"><div class="pd or"></div><div><div class="pbn">Intigriti</div><span class="pbr">Researcher</span></div></div>
-          <div class="pb"><div class="pd ye"></div><div><div class="pbn">YesWeHack</div><span class="pbr">Hunter</span></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <aside class="hero-right rev" aria-label="Research focus">
+    <div class="gc hero-snapshot"><div class="gc-inner">
+      <div class="snapshot-top"><span class="snapshot-pulse"></span><span class="card-title">Research Focus</span><span class="snapshot-code">PTN / 01</span></div>
+      <p class="snapshot-lead">Find the signal.<br><em>Validate the impact.</em></p>
+      <div class="snapshot-tags"><span>Web Application Security</span><span>API Security</span><span>Reconnaissance</span><span>OSINT</span><span>JavaScript Analysis</span><span>Access Control</span></div>
+      <div class="snapshot-divider"></div><div class="snapshot-meta"><span>METHOD</span><strong>Evidence-led research</strong></div><div class="snapshot-meta"><span>STANDARD</span><strong>Responsible disclosure</strong></div>
+    </div></div>
+    <div class="gc hero-snapshot secondary-snapshot"><div class="gc-inner">
+      <div class="snapshot-top"><span class="card-title">Research Workflow</span><span class="snapshot-code">PTN / 02</span></div>
+      <div class="workflow-line"><span>01</span> Recon &amp; asset discovery</div><div class="workflow-line"><span>02</span> Attack-surface mapping</div><div class="workflow-line"><span>03</span> Manual testing &amp; validation</div><div class="workflow-line"><span>04</span> Clear, responsible reporting</div>
+    </div></div>
+  </aside>
 </div>
 </section>
 
@@ -988,17 +1002,14 @@ nav{background:rgba(7,11,24,.94);border-bottom-color:rgba(148,163,184,.16);box-s
 <!-- New section. Numbers are derived directly from real entries already on this page -->
 <!-- (Hall of Fame cards, Certificates, Open Source Contributions, Advisories) — nothing invented. -->
 <!-- Reuses .sec/.sh/.st/.stats-bar/.sc/.si/.sn/.sl — zero new layout classes. -->
-<section id="achievements" class="sec rev" aria-label="Achievement Dashboard">
-<div class="sh"><div class="st">By The Numbers</div><h2>Research <em>Dashboard</em></h2></div>
-<div class="stats-bar" id="dash-stats" style="grid-template-columns:repeat(3,1fr);gap:.85rem">
-  <div class="sc"><span class="si">🏆</span><span class="sn" data-target="15">15</span><span class="sl">Hall of Fame</span></div>
-  <div class="sc"><span class="si">🔐</span><span class="sn" data-target="14">14</span><span class="sl">Responsible Disclosures</span></div>
-  <div class="sc"><span class="si">📜</span><span class="sn" data-target="4">4</span><span class="sl">Certificates</span></div>
-  <div class="sc"><span class="si">🚀</span><span class="sn" data-target="1">1</span><span class="sl">Open Source Contributions</span></div>
-  <div class="sc"><span class="si">🛡️</span><span class="sn" data-target="1">1</span><span class="sl">GitHub Advisories</span></div>
-  <div class="sc"><span class="si">🏢</span><span class="sn" data-target="13">13</span><span class="sl">Organizations Engaged</span></div>
-</div>
-</section>
+<section id="achievements" class="sec rev" aria-label="Research Recognition">
+<div class="sh"><div class="st">Research Highlights</div><h2>Recognition &amp; <em>Impact</em></h2></div>
+<div class="highlight-grid">
+<article class="highlight-card"><span class="highlight-icon">🏆</span><div class="highlight-label">Hall of Fame</div><p>Public acknowledgements for responsible security research.</p><a href="#hof">Explore recognitions <span>↗</span></a></article>
+<article class="highlight-card"><span class="highlight-icon">💠</span><div class="highlight-label">Private Bounty Rewards</div><p>Rewarded findings from private programs, with confidential names withheld.</p><a href="#hof">Recognition details <span>↗</span></a></article>
+<article class="highlight-card"><span class="highlight-icon">📜</span><div class="highlight-label">Appreciation &amp; Certificates</div><p>Letters and certificates shared by organizations.</p><a href="#certs">View certificates <span>↗</span></a></article>
+<article class="highlight-card"><span class="highlight-icon">🧩</span><div class="highlight-label">Open Source Security</div><p>Security review and a maintainer-confirmed fix in an open-source project.</p><a href="#opensource">View contribution <span>↗</span></a></article>
+</div></section>
 
 <!-- ═══ RESEARCH TIMELINE ═══ -->
 <!-- Milestone order is shown; dates are omitted until confirmed. -->
@@ -1654,19 +1665,19 @@ nav{background:rgba(7,11,24,.94);border-bottom-color:rgba(148,163,184,.16);box-s
   <div class="ci">
     <p>I work strictly within vendor bounty programs and follow coordinated disclosure guidelines. Open to legitimate research collaborations, tool discussions, and security-related inquiries from like-minded professionals. <strong>No grey-hat. No drama. Just results.</strong></p>
     <div class="cl">
-      <a href="https://github.com/PradyumnTiwareNexus" target="_blank" class="clk"><div class="clk-i">GH</div><div><span class="clk-lb">GitHub</span><span class="clk-v">PradyumnTiwareNexus</span></div><span class="clk-a">→</span></a>
-      <a href="https://www.linkedin.com/in/pradyumn-tiwarinexus-b270561b1/" target="_blank" class="clk"><div class="clk-i">LI</div><div><span class="clk-lb">LinkedIn</span><span class="clk-v">Pradyumn Tiware Nexus</span></div><span class="clk-a">→</span></a>
-      <a href="https://pradyumntiwarenexus.medium.com/" target="_blank" class="clk"><div class="clk-i">MD</div><div><span class="clk-lb">Medium</span><span class="clk-v">pradyumntiwarenexus</span></div><span class="clk-a">→</span></a>
-      <a href="https://x.com/pradyumnTiwari0" target="_blank" class="clk"><div class="clk-i">X</div><div><span class="clk-lb">X / Twitter</span><span class="clk-v">@pradyumnTiwari0</span></div><span class="clk-a">→</span></a>
+      <a href="https://github.com/PradyumnTiwareNexus" target="_blank" rel="noopener noreferrer" class="clk"><div class="clk-i">GH</div><div><span class="clk-lb">GitHub</span><span class="clk-v">PradyumnTiwareNexus</span></div><span class="clk-a">→</span></a>
+      <a href="https://www.linkedin.com/in/pradyumn-tiwarinexus-b270561b1/" target="_blank" rel="noopener noreferrer" class="clk"><div class="clk-i">LI</div><div><span class="clk-lb">LinkedIn</span><span class="clk-v">Pradyumn Tiware Nexus</span></div><span class="clk-a">→</span></a>
+      <a href="https://pradyumntiwarenexus.medium.com/" target="_blank" rel="noopener noreferrer" class="clk"><div class="clk-i">MD</div><div><span class="clk-lb">Medium</span><span class="clk-v">pradyumntiwarenexus</span></div><span class="clk-a">→</span></a>
+      <a href="https://x.com/pradyumnTiwari0" target="_blank" rel="noopener noreferrer" class="clk"><div class="clk-i">X</div><div><span class="clk-lb">X / Twitter</span><span class="clk-v">@pradyumnTiwari0</span></div><span class="clk-a">→</span></a>
       <a href="mailto:bugcrowdninjatest1.com@gmail.com" class="clk"><div class="clk-i">✉</div><div><span class="clk-lb">Email</span><span class="clk-v">bugcrowdninjatest1.com@gmail.com</span></div><span class="clk-a">→</span></a>
     </div>
   </div>
   <form class="cf" onsubmit="fSubmit(event)">
     <div class="fnote">⚠ For responsible disclosure &amp; research collaboration only</div>
-    <div class="fg"><label class="fl-label">Name</label><input type="text" class="fi" placeholder="Your name" required/></div>
-    <div class="fg"><label class="fl-label">Email</label><input type="email" class="fi" placeholder="your@email.com" required/></div>
-    <div class="fg"><label class="fl-label">Message</label><textarea class="ftx" placeholder="Describe your inquiry..." required></textarea></div>
-    <button type="submit" class="btn-primary" style="border:none;cursor:pointer;align-self:flex-start">Send Message</button>
+    <div class="fg"><label class="fl-label">Name</label><input type="text" name="name" class="fi" placeholder="Your name" autocomplete="name" required/></div>
+    <div class="fg"><label class="fl-label">Email</label><input type="email" name="email" class="fi" placeholder="your@email.com" autocomplete="email" required/></div>
+    <div class="fg"><label class="fl-label">Message</label><textarea name="message" class="ftx" placeholder="Describe your inquiry..." required></textarea></div>
+    <button type="submit" class="btn-primary" style="border:none;cursor:pointer;align-self:flex-start">Prepare Email</button>
     <div id="fok" style="display:none;font-family:var(--mono);font-size:.7rem;color:var(--green);letter-spacing:.08em"></div>
   </form>
 </div>
@@ -1780,12 +1791,13 @@ function showCert(orgId,idx,tabEl){
 function fSubmit(e){
   try{
     e.preventDefault();
+    const data=new FormData(e.target);
+    const name=String(data.get('name')||'').trim(),email=String(data.get('email')||'').trim(),message=String(data.get('message')||'').trim();
+    const subject=encodeURIComponent('Portfolio inquiry from '+name);
+    const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);
     const ok=document.getElementById('fok');
-    if(!ok)return;
-    ok.textContent='> Message sent! Will respond within 48 hours.';
-    ok.style.display='block';
-    e.target.reset();
-    setTimeout(()=>ok.style.display='none',5000);
+    if(ok){ok.textContent='> Your email app will open with this message prepared. Review it and press Send there.';ok.style.display='block';}
+    window.location.href='mailto:bugcrowdninjatest1.com@gmail.com?subject='+subject+'&body='+body;
   }catch(err){console.warn('fSubmit failed:',err);}
 }
 
