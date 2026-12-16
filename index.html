@@ -604,6 +604,91 @@ nav::after{
   nav,.nav-logo,.nav-links a,.nav-cta,.gc,.hof-card,.ctf-card,.soc-card,.clk{transition:none!important}
 }
 
+
+/* ═══════ NEXUS STUDIO FINISH — SPOTLIGHT, RHYTHM, LOGO CLARITY ═══════ */
+:root{--ease-out:cubic-bezier(.16,1,.3,1)}
+html{scroll-padding-top:5.5rem}
+body{isolation:isolate}
+main{width:min(100%,1440px)}
+.sec{
+  padding:clamp(3.8rem,6.2vw,5.7rem) 0;
+  scroll-margin-top:5rem;
+}
+.sec:not(#home)::before{
+  content:"";position:absolute;inset:0 -2.5rem;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 8% 18%,rgba(124,58,237,.075),transparent 34%),
+    radial-gradient(ellipse at 92% 78%,rgba(6,182,212,.055),transparent 32%);
+  opacity:.8;
+}
+.sec:not(#home)::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(168,85,247,.2),rgba(34,211,238,.2),transparent);
+}
+.sh{margin-bottom:clamp(1.8rem,3.5vw,2.7rem);position:relative}
+.sh h2{max-width:900px;text-wrap:balance}
+.sh .st{letter-spacing:.25em}
+.gc,.hof-card,.ctf-card,.sc,.term,.clk,.soc-card,.ptag,.id-badge{
+  transform-style:preserve-3d;
+}
+.gc,.hof-card,.ctf-card,.sc,.term,.clk{
+  background-image:radial-gradient(440px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(168,85,247,.105),transparent 42%);
+}
+.gc:hover,.hof-card:hover,.ctf-card:hover,.sc:hover,.term:hover,.clk:hover{
+  transition-timing-function:var(--ease-out);
+}
+.gc::after,.hof-card .spot-edge{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.gc:hover{box-shadow:0 0 0 1px rgba(34,211,238,.08),0 0 34px rgba(124,58,237,.14),0 24px 64px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.09)}
+.hof-card{background-color:rgba(9,11,28,.72)}
+.hof-card:hover{box-shadow:0 0 0 1px rgba(34,211,238,.09),0 0 34px var(--hof-color,rgba(124,58,237,.18)),0 24px 55px rgba(0,0,0,.42)}
+.ctf-card{background-color:rgba(9,11,28,.72)}
+.ctf-card:hover{box-shadow:0 0 0 1px rgba(34,211,238,.1),0 0 28px rgba(124,58,237,.15),0 12px 32px rgba(0,0,0,.32)}
+.sc:hover{box-shadow:0 0 24px rgba(124,58,237,.16),0 14px 36px rgba(0,0,0,.3)}
+/* Brand marks sit on a clean neutral plate so dark/light logos remain legible */
+.hof-logo{
+  width:62px;height:62px;min-width:62px;border-radius:15px;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(235,241,250,.94))!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.2),inset 0 1px 0 #fff;
+  padding:8px;
+}
+.hof-logo img{
+  width:100%;height:100%;max-width:48px;max-height:48px;
+  object-fit:contain;object-position:center;border-radius:5px;
+  filter:contrast(1.08) saturate(1.08);
+  image-rendering:auto;
+}
+.hof-logo svg{width:100%;height:100%}
+.hof-top{align-items:center;gap:1rem}
+.clk-i{width:42px;height:42px;min-width:42px;border-radius:12px}
+.clk-i img{width:30px;height:30px;object-fit:contain}
+.ptag{transition:transform .22s var(--ease-out),border-color .22s,background .22s}
+.ptag:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.35);background:rgba(6,182,212,.07)}
+/* Cursor-following ambient light: visible but never obscures text or native controls */
+#cursor-glow{
+  position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;
+  pointer-events:none;z-index:0;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(124,58,237,.095) 0%,rgba(6,182,212,.045) 34%,transparent 68%);
+  transform:translate3d(-50%,-50%,0);will-change:transform;transition:opacity .35s ease;
+}
+html.cursor-active #cursor-glow{opacity:1}
+#cur{box-shadow:0 0 12px rgba(34,211,238,.7),0 0 24px rgba(34,211,238,.28)}
+#cur-ring{box-shadow:0 0 18px rgba(168,85,247,.1)}
+/* Image treatment: crisp rendering without artificially upscaling source files */
+.hof-logo img,.clk-i img{backface-visibility:hidden;-webkit-transform:translateZ(0)}
+@media(max-width:900px){
+  .sec:not(#home)::before{inset:0 -1.2rem}
+  #cursor-glow{display:none}
+}
+@media(hover:none),(pointer:coarse){
+  #cursor-glow{display:none!important}
+  .gc,.hof-card,.ctf-card,.sc,.term,.clk{background-image:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #cursor-glow{display:none}
+  .gc,.hof-card,.ctf-card,.sc,.term,.clk,.ptag{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -895,7 +980,7 @@ nav::after{
   <div class="hof-card" style="--hof-color:rgba(30,144,255,.45)">
     <div class="hof-top">
       <div class="hof-logo" style="background:rgba(30,144,255,.09);border-color:rgba(30,144,255,.22)">
-        <img src="https://www.google.com/s2/favicons?domain=www.bmwgroup.com&amp;sz=128" alt="BMW Group logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=www.bmwgroup.com&amp;sz=256" alt="BMW Group logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">BMW Group</div><div class="hof-via">via Intigriti · Global Automotive</div></div>
     </div>
@@ -914,7 +999,7 @@ nav::after{
   <div class="hof-card" style="--hof-color:rgba(16,185,129,.45)">
     <div class="hof-top">
       <div class="hof-logo" style="background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.22)">
-        <img src="https://www.google.com/s2/favicons?domain=www.nasa.gov&amp;sz=128" alt="NASA logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=www.nasa.gov&amp;sz=256" alt="NASA logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">NASA</div><div class="hof-via">via Bugcrowd · US Space Agency</div></div>
     </div>
@@ -933,7 +1018,7 @@ nav::after{
   <div class="hof-card" style="--hof-color:rgba(0,168,255,.45)">
     <div class="hof-top">
       <div class="hof-logo" style="background:rgba(0,120,215,.09);border-color:rgba(0,120,215,.22)">
-        <img src="https://www.google.com/s2/favicons?domain=www.microsoft.com&amp;sz=128" alt="Microsoft logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=www.microsoft.com&amp;sz=256" alt="Microsoft logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">Microsoft</div><div class="hof-via">via MSRC · Tech Giant</div></div>
     </div>
@@ -952,7 +1037,7 @@ nav::after{
   <div class="hof-card" style="--hof-color:rgba(235,28,36,.45)">
     <div class="hof-top">
       <div class="hof-logo" style="background:rgba(235,28,36,.09);border-color:rgba(235,28,36,.22)">
-        <img src="https://www.google.com/s2/favicons?domain=www.toyota.com&amp;sz=128" alt="Toyota logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=www.toyota.com&amp;sz=256" alt="Toyota logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">Toyota</div><div class="hof-via">via Bugcrowd · Global Automotive</div></div>
     </div>
@@ -971,7 +1056,7 @@ nav::after{
   <div class="hof-card" style="--hof-color:rgba(168,85,247,.45)">
     <div class="hof-top">
       <div class="hof-logo" style="background:rgba(168,85,247,.09);border-color:rgba(168,85,247,.22)">
-        <img src="https://www.google.com/s2/favicons?domain=www.quickheal.com&amp;sz=128" alt="Quick Heal logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=www.quickheal.com&amp;sz=256" alt="Quick Heal logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">Quick Heal</div><div class="hof-via">Private Disclosure · Cybersecurity</div></div>
     </div>
@@ -990,7 +1075,7 @@ nav::after{
   <div class="hof-card" style="--hof-color:rgba(255,165,0,.45)">
     <div class="hof-top">
       <div class="hof-logo" style="background:rgba(255,165,0,.09);border-color:rgba(255,165,0,.22)">
-        <img src="https://www.google.com/s2/favicons?domain=www.isro.gov.in&amp;sz=128" alt="ISRO logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=www.isro.gov.in&amp;sz=256" alt="ISRO logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">ISRO</div><div class="hof-via">Private Disclosure · Indian Space Agency</div></div>
     </div>
@@ -1009,7 +1094,7 @@ nav::after{
   <div class="hof-card" style="--hof-color:rgba(20,184,166,.45)">
     <div class="hof-top">
       <div class="hof-logo" style="background:rgba(20,184,166,.09);border-color:rgba(20,184,166,.22)">
-        <img src="https://www.google.com/s2/favicons?domain=trekmail.net&amp;sz=128" alt="TrekMail logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=trekmail.net&amp;sz=256" alt="TrekMail logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">TrekMail</div><div class="hof-via">Responsible Disclosure · Secure Email Platform</div></div>
     </div>
@@ -1028,7 +1113,7 @@ nav::after{
   <div class="hof-card" style="--hof-color:rgba(217,70,239,.45)">
     <div class="hof-top">
       <div class="hof-logo" style="background:rgba(217,70,239,.09);border-color:rgba(217,70,239,.22)">
-        <img src="https://www.google.com/s2/favicons?domain=helloaeterna.com&amp;sz=128" alt="Aeterna logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=helloaeterna.com&amp;sz=256" alt="Aeterna logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">Aeterna</div><div class="hof-via">Security VDP · Digital Legacy Platform</div></div>
     </div>
@@ -1066,7 +1151,7 @@ nav::after{
   <div class="hof-card" style="--hof-color:rgba(117,9,183,.45)">
     <div class="hof-top">
       <div class="hof-logo" style="background:rgba(117,9,183,.09);border-color:rgba(117,9,183,.22)">
-        <img src="https://www.google.com/s2/favicons?domain=www.bt.com&amp;sz=128" alt="BT logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=www.bt.com&amp;sz=256" alt="BT logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">BT</div><div class="hof-via">Responsible Disclosure · Telecommunications</div></div>
     </div>
@@ -1085,7 +1170,7 @@ nav::after{
   <div class="hof-card" style="--hof-color:rgba(255,166,0,.45)">
     <div class="hof-top">
       <div class="hof-logo" style="background:rgba(255,166,0,.09);border-color:rgba(255,166,0,.22)">
-        <img src="https://www.google.com/s2/favicons?domain=getwhir.com&amp;sz=128" alt="Whir logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=getwhir.com&amp;sz=256" alt="Whir logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">Whir</div><div class="hof-via">Security Acknowledgments · Local Deals Platform</div></div>
     </div>
@@ -1101,7 +1186,7 @@ nav::after{
 <!-- Additional Hall of Fame entries continue in the same responsive grid -->
   <article class="hof-card" style="--hof-color:rgba(14,165,233,.45)">
     <div class="hof-top"><div class="hof-logo" style="color:#38bdf8;font:800 1rem var(--mono)">
-        <img src="https://www.google.com/s2/favicons?domain=clearevent.com&amp;sz=128" alt="ClearEvent logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=clearevent.com&amp;sz=256" alt="ClearEvent logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">ClearEvent</div><div class="hof-via">Security Acknowledgements</div></div>
     </div>
@@ -1111,7 +1196,7 @@ nav::after{
   </article>
   <article class="hof-card" style="--hof-color:rgba(34,197,94,.45)">
     <div class="hof-top"><div class="hof-logo" style="color:#4ade80;font:800 1rem var(--mono)">
-        <img src="https://www.google.com/s2/favicons?domain=msghub.info&amp;sz=128" alt="MsgHub logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=msghub.info&amp;sz=256" alt="MsgHub logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">MsgHub</div><div class="hof-via">Vulnerability Disclosure Program</div></div>
     </div>
@@ -1121,7 +1206,7 @@ nav::after{
   </article>
   <article class="hof-card" style="--hof-color:rgba(168,85,247,.45)">
     <div class="hof-top"><div class="hof-logo" style="color:#c084fc;font:800 1rem var(--mono)">
-        <img src="https://www.google.com/s2/favicons?domain=podbanter.com&amp;sz=128" alt="PodBanter logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=podbanter.com&amp;sz=256" alt="PodBanter logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">PodBanter</div><div class="hof-via">Security Hall of Fame</div></div>
     </div>
@@ -1131,7 +1216,7 @@ nav::after{
   </article>
   <article class="hof-card" style="--hof-color:rgba(6,182,212,.45)">
     <div class="hof-top"><div class="hof-logo" style="color:#22d3ee;font:800 1rem var(--mono)">
-        <img src="https://www.google.com/s2/favicons?domain=www.protectstar.com&amp;sz=128" alt="Protectstar logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=www.protectstar.com&amp;sz=256" alt="Protectstar logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">Protectstar</div><div class="hof-via">Security Hall of Fame · September 2026</div></div>
     </div>
@@ -1150,25 +1235,25 @@ nav::after{
 </div>
 <div class="cl" style="max-width:640px">
   <a href="https://www.4leggedit.com/security-hall-of-fame" target="_blank" rel="noopener" class="clk">
-    <div class="clk-i" style="background:rgba(59,130,246,.09);border-color:rgba(59,130,246,.22);color:#60a5fa"><img src="https://www.google.com/s2/favicons?domain=www.4leggedit.com&amp;sz=128" alt="4leggedIT logo" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer"/></div>
+    <div class="clk-i" style="background:rgba(59,130,246,.09);border-color:rgba(59,130,246,.22);color:#60a5fa"><img src="https://www.google.com/s2/favicons?domain=www.4leggedit.com&amp;sz=256" alt="4leggedIT logo" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer"/></div>
     <div><span class="clk-lb">Hall of Fame</span><span class="clk-v">4leggedIT</span></div>
     <span class="clk-a">→</span>
   </a>
   
   <a href="https://www.yorosis.com/responsible-disclosure/" target="_blank" rel="noopener noreferrer" class="clk">
-    <div class="clk-i" style="background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.22);color:#34d399"><img src="https://www.google.com/s2/favicons?domain=www.yorosis.com&amp;sz=128" alt="Yorosis logo" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer"/></div>
+    <div class="clk-i" style="background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.22);color:#34d399"><img src="https://www.google.com/s2/favicons?domain=www.yorosis.com&amp;sz=256" alt="Yorosis logo" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer"/></div>
     <div><span class="clk-lb">Responsible Disclosure</span><span class="clk-v">Yorosis</span></div><span class="clk-a">→</span>
   </a>
   <a href="https://kickbacks.ai/security-acknowledgements" target="_blank" rel="noopener noreferrer" class="clk">
-    <div class="clk-i" style="background:rgba(217,70,239,.09);border-color:rgba(217,70,239,.22);color:#e879f9"><img src="https://www.google.com/s2/favicons?domain=kickbacks.ai&amp;sz=128" alt="Kickbacks.ai logo" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer"/></div>
+    <div class="clk-i" style="background:rgba(217,70,239,.09);border-color:rgba(217,70,239,.22);color:#e879f9"><img src="https://www.google.com/s2/favicons?domain=kickbacks.ai&amp;sz=256" alt="Kickbacks.ai logo" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer"/></div>
     <div><span class="clk-lb">Security Acknowledgements</span><span class="clk-v">Kickbacks.ai</span></div><span class="clk-a">→</span>
   </a>
   <a href="https://www.hobbydb.com/about/pest-control" target="_blank" rel="noopener noreferrer" class="clk">
-    <div class="clk-i" style="background:rgba(245,158,11,.09);border-color:rgba(245,158,11,.22);color:#fbbf24"><img src="https://www.google.com/s2/favicons?domain=www.hobbydb.com&amp;sz=128" alt="hobbyDB logo" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer"/></div>
+    <div class="clk-i" style="background:rgba(245,158,11,.09);border-color:rgba(245,158,11,.22);color:#fbbf24"><img src="https://www.google.com/s2/favicons?domain=www.hobbydb.com&amp;sz=256" alt="hobbyDB logo" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer"/></div>
     <div><span class="clk-lb">Pest Control</span><span class="clk-v">hobbyDB</span></div><span class="clk-a">→</span>
   </a>
 <a href="https://leaksnitch.com/hall-of-fame" target="_blank" rel="noopener" class="clk">
-    <div class="clk-i" style="background:rgba(6,182,212,.09);border-color:rgba(6,182,212,.22);color:var(--cyan2)"><img src="https://www.google.com/s2/favicons?domain=leaksnitch.com&amp;sz=128" alt="LeakSnitch logo" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer"/></div>
+    <div class="clk-i" style="background:rgba(6,182,212,.09);border-color:rgba(6,182,212,.22);color:var(--cyan2)"><img src="https://www.google.com/s2/favicons?domain=leaksnitch.com&amp;sz=256" alt="LeakSnitch logo" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer"/></div>
     <div><span class="clk-lb">Hall of Fame</span><span class="clk-v">LeakSnitch</span></div>
     <span class="clk-a">→</span>
   </a>
@@ -1740,5 +1825,50 @@ try{
   });
 })();
 </script>
+
+/* ── NEXUS POINTER SPOTLIGHT + CARD TRACKING ── */
+(function(){
+  try{
+    const fine=window.matchMedia&&window.matchMedia('(pointer:fine)').matches;
+    const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!fine||reduce)return;
+    const glow=document.createElement('div');
+    glow.id='cursor-glow';
+    document.body.appendChild(glow);
+    document.documentElement.classList.add('cursor-active');
+    let px=innerWidth/2,py=innerHeight/2,tx=px,ty=py,raf=0;
+    function paint(){
+      px+=(tx-px)*.2;py+=(ty-py)*.2;
+      glow.style.transform='translate3d('+px+'px,'+py+'px,0) translate(-50%,-50%)';
+      raf=requestAnimationFrame(paint);
+    }
+    document.addEventListener('pointermove',function(e){
+      tx=e.clientX;ty=e.clientY;
+      const card=e.target.closest('.gc,.hof-card,.ctf-card,.sc,.term,.clk');
+      if(card){
+        const r=card.getBoundingClientRect();
+        card.style.setProperty('--spot-x',(e.clientX-r.left)+'px');
+        card.style.setProperty('--spot-y',(e.clientY-r.top)+'px');
+      }
+    },{passive:true});
+    document.addEventListener('pointerleave',function(){document.documentElement.classList.remove('cursor-active')});
+    document.addEventListener('pointerenter',function(){document.documentElement.classList.add('cursor-active')});
+    raf=requestAnimationFrame(paint);
+    document.addEventListener('visibilitychange',function(){
+      if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}
+      else if(!raf)raf=requestAnimationFrame(paint);
+    });
+    // Subtle magnetic response on primary actions only; no movement on touch or keyboard focus.
+    document.querySelectorAll('.btn-primary,.nav-cta').forEach(function(el){
+      el.addEventListener('pointermove',function(e){
+        if(e.pointerType!=='mouse')return;
+        const r=el.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+        el.style.transform='translate3d('+(dx*.055)+'px,'+(dy*.08)+'px,0)';
+      });
+      el.addEventListener('pointerleave',function(){el.style.transform=''});
+    });
+  }catch(err){console.warn('Pointer polish skipped:',err)}
+})();
+
 </body>
 </html>
