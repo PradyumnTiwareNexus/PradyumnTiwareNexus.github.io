@@ -178,6 +178,10 @@ html.no-custom-cursor body{cursor:auto}
 /* noise */
 body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5}
 
+.nav-toggle{display:none;align-items:center;gap:.55rem;padding:.48rem .72rem;background:rgba(255,255,255,.04);border:1px solid rgba(34,211,238,.28);border-radius:8px;color:var(--cyan2);font:600 .68rem var(--mono);letter-spacing:.08em;cursor:pointer}
+.nav-toggle-lines{display:grid;gap:4px}
+.nav-toggle-lines span{display:block;width:16px;height:1.5px;background:var(--cyan2);border-radius:2px}
+
 /* ── SCROLLBAR ── */
 ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:linear-gradient(var(--purple),var(--cyan));border-radius:2px}
 
@@ -470,7 +474,7 @@ footer{border-top:1px solid rgba(255,255,255,.04);padding:1.8rem 2.5rem;margin-t
 
 /* ── RESPONSIVE ── */
 @media(max-width:1100px){.hero-wrap{grid-template-columns:1fr}.hero-right{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.ag,.cg{grid-template-columns:1fr}}
-@media(max-width:640px){main{padding:5.5rem 1.2rem 2rem}nav{padding:.75rem 1.2rem}.hero-name{font-size:2.1rem}.stats-bar{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}.hero-btns{flex-direction:column}.hof-grid{grid-template-columns:1fr}}
+@media(max-width:640px){main{padding:5.5rem 1.2rem 2rem}nav{padding:.75rem 1.2rem}.hero-name{font-size:2.1rem}.stats-bar{grid-template-columns:repeat(2,1fr)}.nav-cta{display:none}.nav-toggle{display:inline-flex}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;padding:1rem 1.2rem;background:rgba(4,4,14,.97);border-bottom:1px solid rgba(255,255,255,.08);flex-direction:column;gap:1rem}.nav-links.open{display:flex}.hero-btns{flex-direction:column}.hof-grid{grid-template-columns:1fr}}
 
 /* ═══════ PHASE 3 — ACCESSIBILITY (new, additive rules only — nothing above is edited) ═══════ */
 /* Skip-to-content link: invisible until keyboard-focused, standard WCAG 2.4.1 pattern */
@@ -496,7 +500,7 @@ footer{border-top:1px solid rgba(255,255,255,.04);padding:1.8rem 2.5rem;margin-t
 
 <nav aria-label="Main navigation">
   <a class="nav-logo" href="#home" aria-label="Pradyumn Tiware Nexus — Home">PTN://NEXUS</a>
-  <ul class="nav-links" role="list">
+  <ul class="nav-links" id="primary-nav" role="list">
     <li><a href="#about">About</a></li>
     <li><a href="#who-is-pradyumntiwarenexus">Identity</a></li>
     <li><a href="#skills">Skills</a></li>
@@ -507,6 +511,7 @@ footer{border-top:1px solid rgba(255,255,255,.04);padding:1.8rem 2.5rem;margin-t
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="#contact" class="nav-cta">Let's Connect</a>
+  <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation"><span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-label">Menu</span></button>
 </nav>
 
 <main id="main-content" aria-label="Pradyumn Tiware Nexus Portfolio">
@@ -1591,6 +1596,29 @@ try{
     obs.observe(wrap);
   });
 }catch(err){console.warn('Stat counters skipped:',err);}
+})();
+</script>
+<script>
+(function(){
+  const button=document.querySelector('.nav-toggle');
+  const menu=document.getElementById('primary-nav');
+  if(!button||!menu)return;
+  function setMenuOpen(open){
+    menu.classList.toggle('open',open);
+    button.setAttribute('aria-expanded',String(open));
+    button.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+    const label=button.querySelector('.nav-toggle-label');
+    if(label)label.textContent=open?'Close':'Menu';
+  }
+  button.addEventListener('click',function(){
+    setMenuOpen(button.getAttribute('aria-expanded')!=='true');
+  });
+  menu.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click',function(){setMenuOpen(false);});
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape')setMenuOpen(false);
+  });
 })();
 </script>
 </body>
