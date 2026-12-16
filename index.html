@@ -521,6 +521,89 @@ footer{border-top:1px solid rgba(255,255,255,.04);padding:1.8rem 2.5rem;margin-t
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* ═══════ NEXUS NAV + NEON GLASS POLISH ═══════ */
+nav{
+  padding:.82rem clamp(1rem,3vw,2.5rem);
+  gap:1rem;
+  background:linear-gradient(180deg,rgba(7,8,24,.94),rgba(4,4,14,.86));
+  border-bottom:1px solid rgba(34,211,238,.13);
+  box-shadow:0 8px 32px rgba(0,0,0,.22),0 1px 22px rgba(124,58,237,.07);
+}
+nav::after{
+  content:"";position:absolute;left:4%;right:4%;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(168,85,247,.65),rgba(34,211,238,.65),transparent);
+  pointer-events:none;
+}
+.nav-logo{
+  flex:0 0 auto;padding:.58rem .78rem;border:1px solid rgba(168,85,247,.24);
+  border-radius:10px;background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(6,182,212,.08));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 20px rgba(124,58,237,.08);
+  font-size:.76rem;letter-spacing:.12em;white-space:nowrap;
+  transition:border-color .25s,box-shadow .25s,transform .25s;
+}
+.nav-logo:hover{border-color:rgba(34,211,238,.55);box-shadow:0 0 22px rgba(34,211,238,.16);transform:translateY(-1px)}
+.nav-links{align-items:center;justify-content:center;gap:clamp(.35rem,1.15vw,1.05rem);flex:1;min-width:0}
+.nav-links li{list-style:none}
+.nav-links a{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:.58rem .62rem;border:1px solid transparent;border-radius:8px;
+  font-size:clamp(.57rem,.68vw,.68rem);letter-spacing:.075em;white-space:nowrap;
+  transition:color .22s,border-color .22s,background .22s,box-shadow .22s,transform .22s;
+}
+.nav-links a::after{display:none}
+.nav-links a:hover,.nav-links a:focus-visible{
+  color:#fff;border-color:rgba(168,85,247,.3);
+  background:linear-gradient(135deg,rgba(124,58,237,.16),rgba(6,182,212,.09));
+  box-shadow:0 0 18px rgba(124,58,237,.13),inset 0 1px 0 rgba(255,255,255,.06);
+  transform:translateY(-1px);
+}
+.nav-cta{
+  flex:0 0 auto;padding:.58rem .9rem;border-radius:9px;
+  background:linear-gradient(135deg,rgba(124,58,237,.13),rgba(6,182,212,.1));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  white-space:nowrap;transition:all .25s;
+}
+.nav-cta:hover{color:#fff;border-color:rgba(34,211,238,.7);background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(6,182,212,.18));box-shadow:0 0 24px rgba(6,182,212,.2);transform:translateY(-1px)}
+/* More depth and a restrained purple/cyan edge glow on interactive content cards */
+.gc,.hof-card,.ctf-card,.soc-card,.clk{
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease,background .3s ease;
+}
+.gc{box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 10px 35px rgba(0,0,0,.12)}
+.gc:hover{
+  border-color:rgba(34,211,238,.32);
+  box-shadow:0 0 0 1px rgba(34,211,238,.08),0 0 28px rgba(124,58,237,.13),0 22px 55px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1);
+}
+.hof-card:hover,.ctf-card:hover,.clk:hover{
+  border-color:rgba(34,211,238,.36);
+  box-shadow:0 0 0 1px rgba(34,211,238,.07),0 0 26px rgba(124,58,237,.16),0 16px 38px rgba(0,0,0,.34);
+}
+.soc-card:hover{box-shadow:0 0 22px rgba(124,58,237,.17),0 8px 24px rgba(0,0,0,.28)}
+.nav-toggle{border-radius:9px;background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(6,182,212,.1));box-shadow:0 0 18px rgba(124,58,237,.1)}
+@media(max-width:1000px){
+  nav{padding:.72rem 1.2rem}
+  .nav-toggle{display:inline-flex}
+  .nav-cta{display:none}
+  .nav-links{
+    display:none;position:absolute;top:calc(100% + .55rem);left:1rem;right:1rem;
+    padding:1rem;background:rgba(7,8,24,.97);backdrop-filter:blur(22px) saturate(160%);
+    border:1px solid rgba(168,85,247,.25);border-radius:15px;
+    box-shadow:0 18px 55px rgba(0,0,0,.55),0 0 28px rgba(124,58,237,.12);
+    flex-direction:column;align-items:stretch;gap:.35rem;
+  }
+  .nav-links.open{display:flex}
+  .nav-links li{width:100%}
+  .nav-links a{width:100%;justify-content:flex-start;padding:.78rem .9rem;font-size:.68rem}
+}
+@media(max-width:640px){
+  nav{padding:.7rem 1rem}
+  .nav-logo{font-size:.7rem;padding:.52rem .65rem}
+  .nav-links{left:.8rem;right:.8rem}
+}
+@media(prefers-reduced-motion:reduce){
+  nav,.nav-logo,.nav-links a,.nav-cta,.gc,.hof-card,.ctf-card,.soc-card,.clk{transition:none!important}
+}
+
 </style>
 </head>
 <body>
