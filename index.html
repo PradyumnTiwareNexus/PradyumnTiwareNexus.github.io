@@ -740,9 +740,22 @@ html.cursor-active #cursor-glow{opacity:1}
 @media(max-width:640px){.private-rewards .reward-summary{align-items:flex-start;gap:.9rem;padding:1rem}.private-rewards .reward-total{min-width:92px;padding:.2rem .8rem}.private-rewards .reward-total-label{font-size:.62rem}.private-rewards .reward-summary-copy{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){.private-rewards .reward-card{animation:none;transition:none}}
 
+
+/* Friend-inspired navigation polish: slim reading rail + compact return control */
+#nexus-scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:10001;pointer-events:none;background:rgba(148,163,184,.08)}
+#nexus-scroll-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#8b5cf6 0%,#22d3ee 55%,#a78bfa 100%);box-shadow:0 0 12px rgba(34,211,238,.48);transition:width .08s linear}
+#nexus-back-top{position:fixed;right:clamp(14px,2.2vw,28px);bottom:clamp(14px,2.2vw,28px);z-index:9998;width:48px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:1px solid rgba(34,211,238,.34);border-radius:14px;background:rgba(8,13,28,.84);color:#c4b5fd;box-shadow:0 8px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s,border-color .22s,color .22s}
+#nexus-back-top span{font-size:1.35rem;line-height:1;font-weight:700}
+#nexus-back-top small{font:700 .48rem/1.2 var(--mono);letter-spacing:.16em}
+#nexus-back-top.is-visible{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+#nexus-back-top:hover{color:#67e8f9;border-color:rgba(34,211,238,.7);box-shadow:0 10px 30px rgba(34,211,238,.14),inset 0 1px 0 rgba(255,255,255,.1)}
+nav[aria-label="Main navigation"] .nav-links a[aria-current="location"]{color:#67e8f9;text-shadow:0 0 16px rgba(34,211,238,.25)}
+@media(prefers-reduced-motion:reduce){#nexus-back-top{transition:none}#nexus-scroll-progress span{transition:none}}
+
 </style>
 </head>
 <body>
+<div id="nexus-scroll-progress" aria-hidden="true"><span></span></div>
 
 <a href="#main-content" class="skip-link">Skip to main content</a>
 <div id="cur"></div>
@@ -2091,6 +2104,50 @@ try{
       el.addEventListener('pointerleave',function(){el.style.transform=''});
     });
   }catch(err){console.warn('Pointer polish skipped:',err)}
+})();
+</script>
+
+
+<button id="nexus-back-top" type="button" aria-label="Back to top" title="Back to top">
+  <span aria-hidden="true">↑</span><small>TOP</small>
+</button>
+<script>
+/* ── NEXUS SCROLL HUD: reading progress, active section and back-to-top ── */
+(function(){
+  try{
+    const bar=document.querySelector('#nexus-scroll-progress > span');
+    const topButton=document.getElementById('nexus-back-top');
+    const navLinks=Array.from(document.querySelectorAll('nav[aria-label="Main navigation"] a[href^="#"]'));
+    const sections=navLinks.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+    let ticking=false;
+    function updateScroll(){
+      const doc=document.documentElement;
+      const max=doc.scrollHeight-window.innerHeight;
+      const progress=max>0?Math.min(100,Math.max(0,(window.scrollY/max)*100)):0;
+      if(bar)bar.style.width=progress.toFixed(2)+'%';
+      if(topButton)topButton.classList.toggle('is-visible',window.scrollY>520);
+      ticking=false;
+    }
+    function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(updateScroll)}}
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll,{passive:true});
+    updateScroll();
+    if(topButton)topButton.addEventListener('click',function(){
+      window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    });
+    if('IntersectionObserver' in window){
+      const linkById=new Map(navLinks.map(a=>[a.getAttribute('href').slice(1),a]));
+      const observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(!entry.isIntersecting)return;
+          navLinks.forEach(a=>a.removeAttribute('aria-current'));
+          const active=linkById.get(entry.target.id);
+          if(active)active.setAttribute('aria-current','location');
+        });
+      },{rootMargin:'-24% 0px -66% 0px',threshold:0});
+      sections.forEach(section=>observer.observe(section));
+    }
+  }catch(err){console.warn('Scroll HUD enhancement skipped:',err)}
 })();
 </script>
 
