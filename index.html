@@ -337,10 +337,10 @@ main{min-height:100vh;padding:6.5rem 2.5rem 3rem;max-width:1300px;margin:0 auto;
 .hof-intro{font-size:.88rem;color:var(--muted);line-height:1.88;max-width:700px;margin-bottom:3rem}
 .hof-intro strong{color:var(--text)}
 .hof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.3rem}
-.hof-card{background:rgba(255,255,255,.028);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:1.5rem;position:relative;overflow:hidden;transition:all .38s;display:flex;flex-direction:column;gap:1rem}
+.hof-card{background:rgba(255,255,255,.028);backdrop-filter:blur(10px) saturate(120%);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:1.5rem;position:relative;overflow:hidden;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;display:flex;flex-direction:column;gap:1rem}
 .hof-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.03) 0%,transparent 60%);pointer-events:none}
 .hof-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--hof-color,rgba(168,85,247,.6)),transparent);opacity:.5;transition:opacity .38s}
-.hof-card:hover{transform:translateY(-7px);box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.1);border-color:var(--hof-color,rgba(168,85,247,.4))}.hof-card:hover::after{opacity:1}
+.hof-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.05);border-color:var(--hof-color,rgba(168,85,247,.4))}.hof-card:hover::after{opacity:1}
 .hof-card:hover::before{background:linear-gradient(135deg,rgba(255,255,255,.06) 0%,transparent 50%)}
 .hof-top{display:flex;align-items:center;gap:1rem}
 .hof-logo{width:54px;height:54px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
@@ -359,7 +359,7 @@ main{min-height:100vh;padding:6.5rem 2.5rem 3rem;max-width:1300px;margin:0 auto;
 .hof-strip::before,.hof-strip::after{content:'';position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}
 .hof-strip::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
 .hof-strip::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
-.hof-marquee{display:flex;gap:2rem;animation:marquee 34s linear infinite;width:max-content}
+.hof-marquee{display:flex;gap:2rem;animation:marquee 44s linear infinite;width:max-content;will-change:transform}
 .hof-marquee:hover{animation-play-state:paused}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .hof-chip{display:flex;align-items:center;gap:.55rem;padding:.38rem 1.1rem;border-radius:30px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);font-family:var(--mono);font-size:.63rem;color:var(--muted);white-space:nowrap;flex-shrink:0;letter-spacing:.06em;transition:all .22s}
@@ -655,7 +655,7 @@ footer{border-top:1px solid rgba(255,255,255,.04);padding:1.8rem 2.5rem;margin-t
 <section id="achievements" class="sec rev" aria-label="Achievement Dashboard">
 <div class="sh"><div class="st">By The Numbers</div><h2>Research <em>Dashboard</em></h2></div>
 <div class="stats-bar" id="dash-stats" style="grid-template-columns:repeat(3,1fr);gap:.85rem">
-  <div class="sc"><span class="si">🏆</span><span class="sn" data-target="11">11</span><span class="sl">Hall of Fame</span></div>
+  <div class="sc"><span class="si">🏆</span><span class="sn" data-target="15">15</span><span class="sl">Hall of Fame</span></div>
   <div class="sc"><span class="si">🔐</span><span class="sn" data-target="14">14</span><span class="sl">Responsible Disclosures</span></div>
   <div class="sc"><span class="si">📜</span><span class="sn" data-target="4">4</span><span class="sl">Certificates</span></div>
   <div class="sc"><span class="si">🚀</span><span class="sn" data-target="1">1</span><span class="sl">Open Source Contributions</span></div>
@@ -1043,6 +1043,42 @@ footer{border-top:1px solid rgba(255,255,255,.04);padding:1.8rem 2.5rem;margin-t
 
 </div>
 
+
+<!-- NEW HALL OF FAME ENTRIES -->
+  <article class="hof-card" style="--hof-color:rgba(14,165,233,.45)">
+    <div class="hof-top"><div class="hof-logo" style="color:#38bdf8;font:800 1rem var(--mono)">CE</div>
+      <div><div class="hof-company">ClearEvent</div><div class="hof-via">Security Acknowledgements</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge hof">🏆 Hall of Fame</span><span class="hof-badge pub">Security Recognition</span></div>
+    <p class="hof-desc">Security acknowledgement and responsible disclosure recognition.</p>
+    <a href="https://clearevent.com/security/acknowledgments/" target="_blank" rel="noopener noreferrer" class="hof-btn">View Acknowledgements →</a>
+  </article>
+  <article class="hof-card" style="--hof-color:rgba(34,197,94,.45)">
+    <div class="hof-top"><div class="hof-logo" style="color:#4ade80;font:800 1rem var(--mono)">MH</div>
+      <div><div class="hof-company">MsgHub</div><div class="hof-via">Vulnerability Disclosure Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge hof">🏆 Research Recognition</span><span class="hof-badge pub">Founding Researcher</span></div>
+    <p class="hof-desc">Public VDP recognition program for validated responsible disclosures.</p>
+    <a href="https://msghub.info/bug-bounty" target="_blank" rel="noopener noreferrer" class="hof-btn">View VDP →</a>
+  </article>
+  <article class="hof-card" style="--hof-color:rgba(168,85,247,.45)">
+    <div class="hof-top"><div class="hof-logo" style="color:#c084fc;font:800 1rem var(--mono)">PB</div>
+      <div><div class="hof-company">PodBanter</div><div class="hof-via">Security Hall of Fame</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge hof">🏆 Hall of Fame</span><span class="hof-badge rep">2 Disclosures</span></div>
+    <p class="hof-desc">Recognized researcher listing for coordinated, resolved security disclosures.</p>
+    <a href="https://podbanter.com/security/hall-of-fame" target="_blank" rel="noopener noreferrer" class="hof-btn">View Hall of Fame →</a>
+  </article>
+  <article class="hof-card" style="--hof-color:rgba(6,182,212,.45)">
+    <div class="hof-top"><div class="hof-logo" style="color:#22d3ee;font:800 1rem var(--mono)">PS</div>
+      <div><div class="hof-company">Protectstar</div><div class="hof-via">Security Hall of Fame · September 2026</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge hof">🏆 Hall of Fame</span><span class="hof-badge pub">Public Listing</span></div>
+    <p class="hof-desc">Recognized for Account Security Notification Download-Link Abuse Prevention.</p>
+    <a href="https://www.protectstar.com/security/acknowledgments" target="_blank" rel="noopener noreferrer" class="hof-btn">View Hall of Fame →</a>
+  </article>
+</div>
+
 <!-- ═══ ADDITIONAL RECOGNITIONS — compact list, intentionally lighter than the .hof-card grid above ═══ -->
 <!-- Reuses the existing .cl/.clk components from the Contact section (already styled, already optimized). -->
 <!-- For smaller/lesser-known acknowledgements — keeps this section from growing into a wall of large cards. -->
@@ -1056,7 +1092,20 @@ footer{border-top:1px solid rgba(255,255,255,.04);padding:1.8rem 2.5rem;margin-t
     <div><span class="clk-lb">Hall of Fame</span><span class="clk-v">4leggedIT</span></div>
     <span class="clk-a">→</span>
   </a>
-  <a href="https://leaksnitch.com/hall-of-fame" target="_blank" rel="noopener" class="clk">
+  
+  <a href="https://www.yorosis.com/responsible-disclosure/" target="_blank" rel="noopener noreferrer" class="clk">
+    <div class="clk-i" style="background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.22);color:#34d399">YO</div>
+    <div><span class="clk-lb">Responsible Disclosure</span><span class="clk-v">Yorosis</span></div><span class="clk-a">→</span>
+  </a>
+  <a href="https://kickbacks.ai/security-acknowledgements" target="_blank" rel="noopener noreferrer" class="clk">
+    <div class="clk-i" style="background:rgba(217,70,239,.09);border-color:rgba(217,70,239,.22);color:#e879f9">KB</div>
+    <div><span class="clk-lb">Security Acknowledgements</span><span class="clk-v">Kickbacks.ai</span></div><span class="clk-a">→</span>
+  </a>
+  <a href="https://www.hobbydb.com/about/pest-control" target="_blank" rel="noopener noreferrer" class="clk">
+    <div class="clk-i" style="background:rgba(245,158,11,.09);border-color:rgba(245,158,11,.22);color:#fbbf24">HDB</div>
+    <div><span class="clk-lb">Pest Control</span><span class="clk-v">hobbyDB</span></div><span class="clk-a">→</span>
+  </a>
+<a href="https://leaksnitch.com/hall-of-fame" target="_blank" rel="noopener" class="clk">
     <div class="clk-i" style="background:rgba(6,182,212,.09);border-color:rgba(6,182,212,.22);color:var(--cyan2)">LS</div>
     <div><span class="clk-lb">Hall of Fame</span><span class="clk-v">LeakSnitch</span></div>
     <span class="clk-a">→</span>
@@ -1077,7 +1126,7 @@ footer{border-top:1px solid rgba(255,255,255,.04);padding:1.8rem 2.5rem;margin-t
     <div class="hof-chip"><span class="cdot" style="background:#0060ae;box-shadow:0 0 7px #0060ae"></span>BSNL · Coordinated</div>
     <div class="hof-chip"><span class="cdot" style="background:#7509b7;box-shadow:0 0 7px #7509b7"></span>BT · Hall of Fame</div>
     <div class="hof-chip"><span class="cdot" style="background:#ffa600;box-shadow:0 0 7px #ffa600"></span>Whir · Hall of Fame</div>
-    <div class="hof-chip"><span class="cdot" style="background:#10b981;box-shadow:0 0 7px #10b981"></span>11 Recognition Listings</div>
+    <div class="hof-chip"><span class="cdot" style="background:#10b981;box-shadow:0 0 7px #10b981"></span>15 Recognition Listings</div>
     <div class="hof-chip"><span class="cdot" style="background:#1e90ff;box-shadow:0 0 7px #1e90ff"></span>BMW Group · Intigriti</div>
     <div class="hof-chip"><span class="cdot" style="background:#10b981;box-shadow:0 0 7px #10b981"></span>NASA · Bugcrowd VDP</div>
     <div class="hof-chip"><span class="cdot" style="background:#00a4ef;box-shadow:0 0 7px #00a4ef"></span>Microsoft · MSRC</div>
