@@ -724,6 +724,22 @@ html.cursor-active #cursor-glow{opacity:1}
 @media(max-width:560px){.research-step-grid{grid-template-columns:1fr;gap:.75rem}.research-step{min-height:0;padding:1rem}.research-step-top{margin-bottom:.7rem}.research-step p{max-width:48ch}.research-foot{font-size:.52rem;line-height:1.8}}
 @media(prefers-reduced-motion:reduce){.research-step,.research-progress-line span,.research-live-dot{animation:none!important;transition:none!important}.research-step:hover{transform:none}}
 
+
+/* Private bounty rewards — discreet, evidence-conscious recognition */
+.private-rewards .reward-summary{display:flex;align-items:center;gap:1.5rem;padding:1.35rem 1.5rem;margin:1.4rem 0 1.7rem;border:1px solid rgba(34,211,238,.22);border-radius:18px;background:linear-gradient(115deg,rgba(34,211,238,.09),rgba(139,92,246,.07) 55%,rgba(15,23,42,.16));}
+.private-rewards .reward-total{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:145px;padding:.35rem 1.2rem;border-right:1px solid rgba(148,163,184,.22);}
+.private-rewards .reward-total-number{font:800 clamp(2.4rem,5vw,3.6rem)/1 var(--mono);letter-spacing:-.08em;color:var(--cyan2);text-shadow:0 0 24px rgba(34,211,238,.22);}
+.private-rewards .reward-total-label{margin-top:.45rem;text-align:center;font-size:.7rem;line-height:1.4;color:var(--muted);}
+.private-rewards .reward-summary-copy{display:flex;flex-direction:column;gap:.4rem;color:var(--muted);font-size:.88rem;line-height:1.65;}
+.private-rewards .reward-summary-copy strong{color:var(--text);font-size:.98rem;}
+.private-rewards .reward-card{animation:rewardReveal .65s both;animation-delay:calc(var(--reward-index)*55ms);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;}
+.private-rewards .reward-card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.42);box-shadow:0 14px 34px rgba(8,145,178,.12);}
+.private-rewards .reward-mark{display:grid;place-items:center;background:rgba(34,211,238,.09);border-color:rgba(34,211,238,.24);color:var(--cyan2);font:800 .9rem var(--mono);}
+.private-rewards .reward-mark span{letter-spacing:-.04em;}
+@keyframes rewardReveal{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){.private-rewards .reward-summary{align-items:flex-start;gap:.9rem;padding:1rem}.private-rewards .reward-total{min-width:92px;padding:.2rem .8rem}.private-rewards .reward-total-label{font-size:.62rem}.private-rewards .reward-summary-copy{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.private-rewards .reward-card{animation:none;transition:none}}
+
 </style>
 </head>
 <body>
@@ -740,6 +756,7 @@ html.cursor-active #cursor-glow{opacity:1}
     <li><a href="#who-is-pradyumntiwarenexus">Identity</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#hof">Hall of Fame</a></li>
+    <li><a href="#rewards">Bounty Rewards</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#ctf">CTF</a></li>
     <li><a href="#writeups">Writeups</a></li>
@@ -1373,6 +1390,137 @@ html.cursor-active #cursor-glow{opacity:1}
 </section>
 
 <!-- ═══ APPRECIATION & CERTIFICATES ═══ -->
+<section id="rewards" class="sec rev private-rewards" aria-label="Private Bug Bounty Rewards">
+<div class="sh"><div class="st">Private Programs</div><h2>💎 Bug Bounty Rewards</h2></div>
+<p class="hof-intro">Recognition for security findings responsibly reported to private programs. Organization names and identifying details are intentionally withheld where disclosure is not permitted.</p>
+<div class="reward-summary">
+  <div class="reward-total"><span class="reward-total-number">15</span><span class="reward-total-label">Organizations That Issued Rewards</span></div>
+  <div class="reward-summary-copy"><strong>Private by agreement. Earned through responsible research.</strong><span>Each entry represents a separate organization from which a bug bounty reward has been received. No confidential program details are disclosed.</span></div>
+</div>
+<div class="hof-grid reward-grid">
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:0">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>01</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:1">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>02</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:2">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>03</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:3">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>04</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:4">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>05</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:5">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>06</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:6">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>07</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:7">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>08</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:8">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>09</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:9">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>10</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:10">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>11</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:11">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>12</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:12">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>13</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:13">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>14</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:14">
+    <div class="hof-top">
+      <div class="hof-logo reward-mark" aria-hidden="true"><span>15</span></div>
+      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
+    </div>
+    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
+    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
+  </article>
+</div>
+</section>
+
 <section id="certs" class="sec rev" aria-label="Appreciation Letters and Security Certificates">
 <div class="sh"><div class="st">Recognition</div><h2>📜 Appreciation &amp; Certificates</h2></div>
 <p class="hof-intro">Letters of appreciation, responsible disclosure certificates, and acknowledgement pages issued directly by organizations for reported findings.</p>
