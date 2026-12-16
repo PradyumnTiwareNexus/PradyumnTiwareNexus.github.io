@@ -725,21 +725,6 @@ html.cursor-active #cursor-glow{opacity:1}
 @media(prefers-reduced-motion:reduce){.research-step,.research-progress-line span,.research-live-dot{animation:none!important;transition:none!important}.research-step:hover{transform:none}}
 
 
-/* Private bounty rewards — discreet, evidence-conscious recognition */
-.private-rewards .reward-summary{display:flex;align-items:center;gap:1.5rem;padding:1.35rem 1.5rem;margin:1.4rem 0 1.7rem;border:1px solid rgba(34,211,238,.22);border-radius:18px;background:linear-gradient(115deg,rgba(34,211,238,.09),rgba(139,92,246,.07) 55%,rgba(15,23,42,.16));}
-.private-rewards .reward-total{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:145px;padding:.35rem 1.2rem;border-right:1px solid rgba(148,163,184,.22);}
-.private-rewards .reward-total-number{font:800 clamp(2.4rem,5vw,3.6rem)/1 var(--mono);letter-spacing:-.08em;color:var(--cyan2);text-shadow:0 0 24px rgba(34,211,238,.22);}
-.private-rewards .reward-total-label{margin-top:.45rem;text-align:center;font-size:.7rem;line-height:1.4;color:var(--muted);}
-.private-rewards .reward-summary-copy{display:flex;flex-direction:column;gap:.4rem;color:var(--muted);font-size:.88rem;line-height:1.65;}
-.private-rewards .reward-summary-copy strong{color:var(--text);font-size:.98rem;}
-.private-rewards .reward-card{animation:rewardReveal .65s both;animation-delay:calc(var(--reward-index)*55ms);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;}
-.private-rewards .reward-card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.42);box-shadow:0 14px 34px rgba(8,145,178,.12);}
-.private-rewards .reward-mark{display:grid;place-items:center;background:rgba(34,211,238,.09);border-color:rgba(34,211,238,.24);color:var(--cyan2);font:800 .9rem var(--mono);}
-.private-rewards .reward-mark span{letter-spacing:-.04em;}
-@keyframes rewardReveal{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:640px){.private-rewards .reward-summary{align-items:flex-start;gap:.9rem;padding:1rem}.private-rewards .reward-total{min-width:92px;padding:.2rem .8rem}.private-rewards .reward-total-label{font-size:.62rem}.private-rewards .reward-summary-copy{font-size:.8rem}}
-@media(prefers-reduced-motion:reduce){.private-rewards .reward-card{animation:none;transition:none}}
-
 
 /* Friend-inspired navigation polish: slim reading rail + compact return control */
 #nexus-scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:10001;pointer-events:none;background:rgba(148,163,184,.08)}
@@ -807,9 +792,6 @@ nav{background:rgba(7,11,24,.94);border-bottom-color:rgba(148,163,184,.16);box-s
 .research-step{background:linear-gradient(145deg,rgba(22,32,55,.96),rgba(11,19,36,.96));border-color:rgba(148,163,184,.2)}
 .research-step p,.research-step .research-step-desc{color:#b4bfd4}
 .research-progress-line{background:linear-gradient(90deg,#8b5cf6,#22d3ee)}
-.private-rewards .reward-summary{background:linear-gradient(115deg,rgba(8,145,178,.15),rgba(124,58,237,.12) 58%,rgba(15,23,42,.72));border-color:rgba(34,211,238,.3)}
-.private-rewards .reward-total-number{color:#67e8f9}
-.private-rewards .reward-total-label,.private-rewards .reward-summary-copy{color:#b4bfd4}
 #nexus-scroll-progress{background:rgba(148,163,184,.16)}
 #nexus-scroll-progress span{background:linear-gradient(90deg,#a78bfa 0%,#60a5fa 48%,#22d3ee 100%)}
 #nexus-back-top{background:rgba(15,23,42,.96);border-color:rgba(103,232,249,.4);color:#c4b5fd}
@@ -823,6 +805,25 @@ nav{background:rgba(7,11,24,.94);border-bottom-color:rgba(148,163,184,.16);box-s
   .gc,.hof-card,.sc,.clk,.btn-primary,.btn-ghost{transition:none!important}
 }
 
+
+/* ── SKILLS: balanced glass cards, soft glow and staggered reveal ── */
+.skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;align-items:stretch}
+.skill-panel{position:relative;isolation:isolate;overflow:hidden;min-height:190px;padding:1.35rem 1.35rem 1.45rem;border:1px solid rgba(148,163,184,.19);border-radius:18px;background:linear-gradient(145deg,rgba(22,27,49,.88),rgba(12,18,34,.84));box-shadow:0 12px 32px rgba(0,0,0,.16);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;animation:skillCardIn .7s both}
+.skill-panel:nth-child(2){animation-delay:80ms}.skill-panel:nth-child(3){animation-delay:160ms}.skill-panel:nth-child(4){animation-delay:240ms}.skill-panel:nth-child(5){animation-delay:320ms}
+.skill-panel::before{content:"";position:absolute;inset:-1px;z-index:-1;opacity:.42;background:radial-gradient(360px circle at var(--spot-x,50%) var(--spot-y,0%),rgba(167,139,250,.2),transparent 58%);pointer-events:none}
+.skill-panel::after{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(103,232,249,.62),rgba(167,139,250,.62),transparent);opacity:.55}
+.skill-panel:hover{transform:translateY(-6px);border-color:rgba(167,139,250,.48);box-shadow:0 18px 42px rgba(0,0,0,.28),0 0 28px rgba(124,58,237,.13),inset 0 0 24px rgba(34,211,238,.035)}
+.skill-panel-head{display:flex;align-items:center;gap:.85rem;margin-bottom:1.1rem}
+.skill-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;border:1px solid rgba(167,139,250,.28);border-radius:12px;background:linear-gradient(145deg,rgba(124,58,237,.2),rgba(8,145,178,.12));color:#c4b5fd;font:600 1.2rem var(--mono);text-shadow:0 0 16px rgba(167,139,250,.45)}
+.skill-kicker{font:500 .55rem var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#8da0bc;margin-bottom:.22rem}
+.skill-panel h3{font:700 1rem var(--font);color:#f4f7ff;letter-spacing:-.015em}
+.skill-panel .sk-tags{gap:.48rem}
+.skill-panel .stag{font-size:.62rem;padding:.38rem .68rem;background:rgba(148,163,184,.075);border-color:rgba(148,163,184,.17);color:#c4cee0}
+.skill-panel .stag:hover{color:#fff;border-color:rgba(103,232,249,.5);box-shadow:0 0 18px rgba(34,211,238,.12),0 5px 16px rgba(124,58,237,.13)}
+@keyframes skillCardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1000px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.skills-grid{grid-template-columns:1fr;gap:.85rem}.skill-panel{min-height:0;padding:1.15rem}.skill-panel:nth-child(n){animation-delay:0ms}}
+@media(prefers-reduced-motion:reduce){.skill-panel{animation:none;transition:none}.skill-panel:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -840,7 +841,6 @@ nav{background:rgba(7,11,24,.94);border-bottom-color:rgba(148,163,184,.16);box-s
     <li><a href="#who-is-pradyumntiwarenexus">Identity</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#hof">Hall of Fame</a></li>
-    <li><a href="#rewards">Bounty Rewards</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#ctf">CTF</a></li>
     <li><a href="#writeups">Writeups</a></li>
@@ -1063,16 +1063,27 @@ nav{background:rgba(7,11,24,.94);border-bottom-color:rgba(148,163,184,.16);box-s
 <!-- ═══ SKILLS ═══ -->
 <section id="skills" class="sec rev" aria-label="Skills and Expertise">
 <div class="sh"><div class="st">Skills &amp; Expertise</div><h2>My <em>Arsenal</em></h2></div>
-<div class="ag">
-  <div class="sw">
-    <div><div class="sg-t">// Languages</div><div class="sk-tags"><span class="stag"><span>Python</span></span><span class="stag"><span>Bash</span></span><span class="stag"><span>JavaScript</span></span><span class="stag"><span>C / C++</span></span><span class="stag"><span>Java</span></span><span class="stag"><span>HTML</span></span></div></div>
-    <div><div class="sg-t">// Security Tools</div><div class="sk-tags"><span class="stag r"><span>Burp Suite</span></span><span class="stag r"><span>Wireshark</span></span><span class="stag r"><span>Nmap</span></span><span class="stag r"><span>Metasploit</span></span><span class="stag r"><span>httpx</span></span><span class="stag r"><span>SQLmap</span></span><span class="stag r"><span>nuclei</span></span><span class="stag r"><span>Postman</span></span><span class="stag r"><span>FFUF</span></span></div></div>
-    <div><div class="sg-t">// Operating Systems</div><div class="sk-tags"><span class="stag c"><span>Kali Linux</span></span><span class="stag c"><span>Parrot OS</span></span><span class="stag c"><span>Ubuntu</span></span></div></div>
-  </div>
-  <div class="sw">
-    <div><div class="sg-t">// Specializations</div><div class="sk-tags"><span class="stag"><span>Web App Security</span></span><span class="stag"><span>Reconnaissance</span></span><span class="stag"><span>OWASP Top 10</span></span><span class="stag"><span>SQLi</span></span><span class="stag"><span>XSS</span></span><span class="stag"><span>IDOR</span></span><span class="stag"><span>SSRF</span></span><span class="stag"><span>LFI / RFI</span></span><span class="stag"><span>XXE</span></span><span class="stag"><span>Open Redirect</span></span><span class="stag"><span>API Security</span></span><span class="stag"><span>JWT</span></span></div></div>
-    <div><div class="sg-t">// Other Tools</div><div class="sk-tags"><span class="stag"><span>Git</span></span><span class="stag"><span>Docker</span></span><span class="stag"><span>Linux</span></span><span class="stag"><span>CDX Analysis</span></span><span class="stag"><span>OSINT</span></span></div></div>
-  </div>
+<div class="skills-grid">
+  <article class="skill-panel">
+    <div class="skill-panel-head"><span class="skill-icon">⌘</span><div><div class="skill-kicker">// 01 · Development</div><h3>Languages</h3></div></div>
+    <div class="sk-tags"><span class="stag">Python</span><span class="stag">Bash</span><span class="stag">JavaScript</span><span class="stag">C / C++</span><span class="stag">Java</span><span class="stag">HTML</span></div>
+  </article>
+  <article class="skill-panel">
+    <div class="skill-panel-head"><span class="skill-icon">⌁</span><div><div class="skill-kicker">// 02 · Toolkit</div><h3>Security Tools</h3></div></div>
+    <div class="sk-tags"><span class="stag r">Burp Suite</span><span class="stag r">Wireshark</span><span class="stag r">Nmap</span><span class="stag r">Metasploit</span><span class="stag r">httpx</span><span class="stag r">SQLmap</span><span class="stag r">nuclei</span><span class="stag r">Postman</span><span class="stag r">FFUF</span></div>
+  </article>
+  <article class="skill-panel">
+    <div class="skill-panel-head"><span class="skill-icon">▣</span><div><div class="skill-kicker">// 03 · Platforms</div><h3>Operating Systems</h3></div></div>
+    <div class="sk-tags"><span class="stag c">Kali Linux</span><span class="stag c">Parrot OS</span><span class="stag c">Ubuntu</span></div>
+  </article>
+  <article class="skill-panel">
+    <div class="skill-panel-head"><span class="skill-icon">◎</span><div><div class="skill-kicker">// 04 · Focus Areas</div><h3>Specializations</h3></div></div>
+    <div class="sk-tags"><span class="stag">Web App Security</span><span class="stag">Reconnaissance</span><span class="stag">OWASP Top 10</span><span class="stag">SQLi</span><span class="stag">XSS</span><span class="stag">IDOR</span><span class="stag">SSRF</span><span class="stag">LFI / RFI</span><span class="stag">XXE</span><span class="stag">Open Redirect</span><span class="stag">API Security</span><span class="stag">JWT</span></div>
+  </article>
+  <article class="skill-panel">
+    <div class="skill-panel-head"><span class="skill-icon">⌬</span><div><div class="skill-kicker">// 05 · Workflow</div><h3>Other Tools</h3></div></div>
+    <div class="sk-tags"><span class="stag">Git</span><span class="stag">Docker</span><span class="stag">Linux</span><span class="stag">CDX Analysis</span><span class="stag">OSINT</span></div>
+  </article>
 </div>
 </section>
 
@@ -1145,7 +1156,7 @@ nav{background:rgba(7,11,24,.94);border-bottom-color:rgba(148,163,184,.16);box-s
 <!-- ═══ HALL OF FAME ═══ -->
 <section id="hof" class="sec rev" aria-label="Hall of Fame — Bug Bounty Recognitions">
 <div class="sh"><div class="st">Recognition</div><h2>🏆 Hall of Fame</h2></div>
-<p class="hof-intro">Official Hall of Fame acknowledgements earned through responsible disclosure — from global automotive giants and space agencies to cybersecurity leaders. <strong>Every disclosure. Coordinated. Ethical. Impactful.</strong></p>
+<p class="hof-intro">Official Hall of Fame acknowledgements earned through responsible disclosure — from global automotive giants and space agencies to cybersecurity leaders. Private-program findings have also resulted in rewards, with organization details kept confidential. <strong>Every disclosure. Coordinated. Ethical. Impactful.</strong></p>
 <div class="hof-grid">
 
 <!-- ========================================================= -->
@@ -1470,138 +1481,6 @@ nav{background:rgba(7,11,24,.94);border-bottom-color:rgba(148,163,184,.16);box-s
     <div class="hof-chip"><span class="cdot" style="background:#06b6d4;box-shadow:0 0 7px #06b6d4"></span>Protectstar</div>
     <div class="hof-chip"><span class="cdot" style="background:#10b981;box-shadow:0 0 7px #10b981"></span>11 Recognition Listings</div>
   </div>
-</div>
-</section>
-
-<!-- ═══ APPRECIATION & CERTIFICATES ═══ -->
-<section id="rewards" class="sec rev private-rewards" aria-label="Private Bug Bounty Rewards">
-<div class="sh"><div class="st">Private Programs</div><h2>💎 Bug Bounty Rewards</h2></div>
-<p class="hof-intro">Recognition for security findings responsibly reported to private programs. Organization names and identifying details are intentionally withheld where disclosure is not permitted.</p>
-<div class="reward-summary">
-  <div class="reward-total"><span class="reward-total-number">15</span><span class="reward-total-label">Organizations That Issued Rewards</span></div>
-  <div class="reward-summary-copy"><strong>Private by agreement. Earned through responsible research.</strong><span>Each entry represents a separate organization from which a bug bounty reward has been received. No confidential program details are disclosed.</span></div>
-</div>
-<div class="hof-grid reward-grid">
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:0">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>01</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:1">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>02</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:2">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>03</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:3">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>04</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:4">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>05</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:5">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>06</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:6">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>07</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:7">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>08</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:8">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>09</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:9">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>10</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:10">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>11</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:11">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>12</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:12">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>13</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:13">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>14</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
-  <article class="hof-card reward-card" style="--hof-color:rgba(34,211,238,.35);--reward-index:14">
-    <div class="hof-top">
-      <div class="hof-logo reward-mark" aria-hidden="true"><span>15</span></div>
-      <div><div class="hof-company">Confidential Organization</div><div class="hof-via">Private Bug Bounty Program</div></div>
-    </div>
-    <div class="hof-badge-row"><span class="hof-badge cert">💰 Reward Received</span><span class="hof-badge priv">Name Withheld</span></div>
-    <p class="hof-desc">A security finding was responsibly reported and rewarded. Organization details are kept private.</p>
-  </article>
 </div>
 </section>
 
