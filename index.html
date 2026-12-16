@@ -752,6 +752,77 @@ html.cursor-active #cursor-glow{opacity:1}
 nav[aria-label="Main navigation"] .nav-links a[aria-current="location"]{color:#67e8f9;text-shadow:0 0 16px rgba(34,211,238,.25)}
 @media(prefers-reduced-motion:reduce){#nexus-back-top{transition:none}#nexus-scroll-progress span{transition:none}}
 
+
+/* ═══════ NEXUS COLOR SYSTEM V2 — HIGHER CONTRAST & CLEARER HIERARCHY ═══════ */
+:root{
+  --bg:#070b18;
+  --purple:#7c3aed;--purple2:#a78bfa;--purple3:#c4b5fd;
+  --cyan:#0891b2;--cyan2:#22d3ee;--cyan3:#a5f3fc;
+  --pink:#f472b6;--green:#34d399;--gold:#fbbf24;
+  --text:#f4f7ff;--muted:#b4bfd4;--muted2:#8795ad;
+  --gb:rgba(148,163,184,.13);--gb2:rgba(148,163,184,.22);
+}
+html{background:var(--bg);color-scheme:dark}
+body{background:linear-gradient(180deg,#080d1c 0%,#070b18 48%,#080d1b 100%);color:var(--text)}
+/* More legible navigation and section hierarchy */
+nav{background:rgba(7,11,24,.94);border-bottom-color:rgba(148,163,184,.16);box-shadow:0 8px 30px rgba(0,0,0,.22)}
+.nav-links a{color:#b4bfd4}
+.nav-links a:hover,.nav-links a[aria-current="location"]{color:#67e8f9}
+.st{color:#67e8f9;opacity:1}
+.sh h2{color:#f4f7ff}
+.hero-loc,.hero-desc,.hof-intro,.at p{color:#b4bfd4}
+.hero-roles{color:#67e8f9}
+.hero-badge{color:#6ee7b7;background:rgba(16,185,129,.13);border-color:rgba(52,211,153,.34)}
+/* Give glass surfaces a visible edge and a readable base */
+.gc,.hof-card,.sc,.term,.ii,.clk,.research-step,.reward-card{
+  background-color:rgba(17,26,46,.82);
+  border-color:rgba(148,163,184,.17);
+}
+.gc::before{background:linear-gradient(135deg,rgba(167,139,250,.075),transparent 52%,rgba(34,211,238,.055))}
+.gc:hover,.hof-card:hover,.sc:hover,.clk:hover{
+  border-color:rgba(103,232,249,.48);
+  box-shadow:0 18px 44px rgba(0,0,0,.34),0 0 24px rgba(34,211,238,.075);
+}
+.card-title{color:#d1d9e8}
+.hof-company,.clk-v,.hof-desc,.research-step h3,.reward-summary-copy strong{color:#f1f5ff}
+.hof-via,.clk-lb,.sl,.tm,.il,.fl-label{color:#9aa9c1}
+.hof-desc,.hof-intro,.at p,.hero-desc{line-height:1.85}
+.hof-badge.priv{color:#c4b5fd;background:rgba(139,92,246,.15);border-color:rgba(167,139,250,.34)}
+.hof-badge.pub{color:#67e8f9;background:rgba(8,145,178,.14);border-color:rgba(34,211,238,.32)}
+.hof-badge.rep{color:#6ee7b7;background:rgba(16,185,129,.13);border-color:rgba(52,211,153,.32)}
+.hof-badge.hof{color:#fcd34d;background:rgba(245,158,11,.13);border-color:rgba(251,191,36,.32)}
+.hof-badge.cert{color:#f9a8d4;background:rgba(236,72,153,.13);border-color:rgba(244,114,182,.32)}
+.hof-btn,.btn-ghost{background:rgba(30,41,59,.72);border-color:rgba(148,163,184,.24);color:#e7edf8}
+.hof-btn:hover,.btn-ghost:hover{border-color:rgba(103,232,249,.55);color:#a5f3fc}
+.btn-primary{background:linear-gradient(110deg,#7c3aed 0%,#2563eb 52%,#0891b2 100%);color:#fff;box-shadow:0 8px 26px rgba(37,99,235,.26)}
+.btn-primary:hover{box-shadow:0 12px 34px rgba(8,145,178,.32)}
+.sc .sn{background:linear-gradient(120deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text}
+.sc .sl{color:#a8b5ca}
+.term{background:rgba(8,14,28,.92);border-color:rgba(148,163,184,.2)}
+.term-bar{background:rgba(30,41,59,.65);border-bottom-color:rgba(148,163,184,.16)}
+.tg{color:#6ee7b7}.tc{color:#67e8f9}.tp{color:#c4b5fd}.tw{color:#f8fafc}.tm{color:#9aa9c1}
+.fi,.ftx{background:rgba(15,23,42,.88);border-color:rgba(148,163,184,.24);color:#f4f7ff}
+.fi::placeholder,.ftx::placeholder{color:#8795ad}
+.fi:focus,.ftx:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+.research-step{background:linear-gradient(145deg,rgba(22,32,55,.96),rgba(11,19,36,.96));border-color:rgba(148,163,184,.2)}
+.research-step p,.research-step .research-step-desc{color:#b4bfd4}
+.research-progress-line{background:linear-gradient(90deg,#8b5cf6,#22d3ee)}
+.private-rewards .reward-summary{background:linear-gradient(115deg,rgba(8,145,178,.15),rgba(124,58,237,.12) 58%,rgba(15,23,42,.72));border-color:rgba(34,211,238,.3)}
+.private-rewards .reward-total-number{color:#67e8f9}
+.private-rewards .reward-total-label,.private-rewards .reward-summary-copy{color:#b4bfd4}
+#nexus-scroll-progress{background:rgba(148,163,184,.16)}
+#nexus-scroll-progress span{background:linear-gradient(90deg,#a78bfa 0%,#60a5fa 48%,#22d3ee 100%)}
+#nexus-back-top{background:rgba(15,23,42,.96);border-color:rgba(103,232,249,.4);color:#c4b5fd}
+::selection{background:rgba(34,211,238,.3);color:#fff}
+:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}
+@media(max-width:640px){
+  nav{background:rgba(7,11,24,.97)}
+  .hof-card,.gc,.sc,.clk{border-color:rgba(148,163,184,.2)}
+}
+@media(prefers-reduced-motion:reduce){
+  .gc,.hof-card,.sc,.clk,.btn-primary,.btn-ghost{transition:none!important}
+}
+
 </style>
 </head>
 <body>
