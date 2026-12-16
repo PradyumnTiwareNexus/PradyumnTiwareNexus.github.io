@@ -346,6 +346,36 @@ main{min-height:100vh;padding:6.5rem 2.5rem 3rem;max-width:1300px;margin:0 auto;
 .hof-logo{width:54px;height:54px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
 .hof-logo svg{width:34px;height:34px}
 .hof-logo img{width:40px;height:40px;object-fit:contain;display:block;border-radius:6px}
+
+/* Hall of Fame — refined motion, consistent cards and brand marks */
+.hof-grid{align-items:stretch;grid-auto-rows:1fr;gap:1.35rem}
+.hof-card{min-height:100%;isolation:isolate;transform:translateZ(0);will-change:transform}
+.hof-card::before{z-index:-1;transition:opacity .35s ease,background .35s ease}
+.hof-card::after{height:2px;opacity:.72}
+.hof-card:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 22px 48px rgba(0,0,0,.42),0 0 28px var(--hof-color,rgba(168,85,247,.18));border-color:var(--hof-color,rgba(168,85,247,.4))}
+.hof-logo{background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:transform .3s ease,background .3s ease,border-color .3s ease}
+.hof-logo img{width:42px;height:42px;object-fit:contain;display:block;border-radius:7px;transition:transform .35s ease;filter:drop-shadow(0 2px 5px rgba(0,0,0,.18))}
+.hof-card:hover .hof-logo{transform:rotate(-4deg) scale(1.06);background:rgba(255,255,255,.1)}
+.hof-card:hover .hof-logo img{transform:scale(1.09)}
+#hof.vis .hof-grid .hof-card{animation:hofCardEnter .62s cubic-bezier(.2,.75,.25,1) both}
+#hof.vis .hof-grid .hof-card:nth-child(2){animation-delay:.04s}
+#hof.vis .hof-grid .hof-card:nth-child(3){animation-delay:.08s}
+#hof.vis .hof-grid .hof-card:nth-child(4){animation-delay:.12s}
+#hof.vis .hof-grid .hof-card:nth-child(5){animation-delay:.16s}
+#hof.vis .hof-grid .hof-card:nth-child(6){animation-delay:.20s}
+#hof.vis .hof-grid .hof-card:nth-child(7){animation-delay:.24s}
+#hof.vis .hof-grid .hof-card:nth-child(8){animation-delay:.28s}
+#hof.vis .hof-grid .hof-card:nth-child(9){animation-delay:.32s}
+#hof.vis .hof-grid .hof-card:nth-child(10){animation-delay:.36s}
+#hof.vis .hof-grid .hof-card:nth-child(11){animation-delay:.40s}
+#hof.vis .hof-grid .hof-card:nth-child(12){animation-delay:.44s}
+#hof.vis .hof-grid .hof-card:nth-child(13){animation-delay:.48s}
+#hof.vis .hof-grid .hof-card:nth-child(14){animation-delay:.52s}
+#hof.vis .hof-grid .hof-card:nth-child(15){animation-delay:.56s}
+@keyframes hofCardEnter{from{opacity:0;transform:translate3d(0,22px,0) scale(.985);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@media (prefers-reduced-motion:reduce){#hof.vis .hof-grid .hof-card{animation:none!important}.hof-card,.hof-logo,.hof-logo img{transition:none!important}.hof-card:hover{transform:none}}
+@media (max-width:640px){.hof-grid{grid-template-columns:1fr;gap:1rem}.hof-card{padding:1.2rem}.hof-card:hover{transform:translateY(-3px)}}
+
 .hof-company{font-size:1.05rem;font-weight:800;color:var(--text);letter-spacing:-.01em}
 .hof-via{font-family:var(--mono);font-size:.59rem;color:var(--muted2);letter-spacing:.1em;margin-top:.12rem}
 .hof-badge-row{display:flex;gap:.45rem;flex-wrap:wrap}
@@ -933,7 +963,7 @@ footer{border-top:1px solid rgba(255,255,255,.04);padding:1.8rem 2.5rem;margin-t
   <div class="hof-card" style="--hof-color:rgba(0,96,174,.45)">
     <div class="hof-top">
       <div class="hof-logo" style="background:rgba(0,96,174,.09);border-color:rgba(0,96,174,.22)">
-        <img src="https://www.google.com/s2/favicons?domain=www.bsnl.co.in&amp;sz=128" alt="BSNL logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/BSNL_Eng_Logo_n_png.png" alt="BSNL logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">BSNL</div><div class="hof-via">Responsible Disclosure · Government Telecom</div></div>
     </div>
@@ -971,7 +1001,7 @@ footer{border-top:1px solid rgba(255,255,255,.04);padding:1.8rem 2.5rem;margin-t
   <div class="hof-card" style="--hof-color:rgba(255,166,0,.45)">
     <div class="hof-top">
       <div class="hof-logo" style="background:rgba(255,166,0,.09);border-color:rgba(255,166,0,.22)">
-        <img src="https://www.google.com/s2/favicons?domain=whirapp.com&amp;sz=128" alt="Whir logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img src="https://www.google.com/s2/favicons?domain=getwhir.com&amp;sz=128" alt="Whir logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
       </div>
       <div><div class="hof-company">Whir</div><div class="hof-via">Security Acknowledgments · Local Deals Platform</div></div>
     </div>
@@ -983,11 +1013,8 @@ footer{border-top:1px solid rgba(255,255,255,.04);padding:1.8rem 2.5rem;margin-t
 <!-- NEW HALL OF FAME ENTRY END -->
 <!-- ========================================================= -->
 
-</div>
 
-
-<!-- NEW HALL OF FAME ENTRIES -->
-<div class="hof-grid">
+<!-- Additional Hall of Fame entries continue in the same responsive grid -->
   <article class="hof-card" style="--hof-color:rgba(14,165,233,.45)">
     <div class="hof-top"><div class="hof-logo" style="color:#38bdf8;font:800 1rem var(--mono)">
         <img src="https://www.google.com/s2/favicons?domain=clearevent.com&amp;sz=128" alt="ClearEvent logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
