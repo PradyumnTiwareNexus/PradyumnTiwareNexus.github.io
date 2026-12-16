@@ -689,6 +689,41 @@ html.cursor-active #cursor-glow{opacity:1}
   .gc,.hof-card,.ctf-card,.sc,.term,.clk,.ptag{transition:none!important}
 }
 
+
+/* ── RESEARCH APPROACH: animated, sequential workflow ── */
+.research-approach{--research-accent:#a78bfa;--research-cyan:#22d3ee}
+.research-lead{max-width:850px;margin-bottom:2rem;line-height:1.85}
+.research-progress{position:relative;padding:.4rem 0 .2rem}
+.research-progress-line{position:absolute;left:2%;right:2%;top:2.05rem;height:2px;background:linear-gradient(90deg,rgba(168,85,247,.25),rgba(34,211,238,.25));overflow:hidden}
+.research-progress-line span{display:block;width:36%;height:100%;background:linear-gradient(90deg,transparent,#a78bfa,#22d3ee,transparent);filter:drop-shadow(0 0 5px #a78bfa);animation:researchFlow 5s linear infinite}
+.research-step-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;position:relative}
+.research-step{--step-color:rgba(168,85,247,.55);position:relative;min-width:0;min-height:220px;padding:1.2rem 1.15rem 1.1rem;border:1px solid rgba(255,255,255,.085);border-radius:17px;background:linear-gradient(145deg,rgba(20,19,43,.88),rgba(9,13,29,.88));box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 10px 28px rgba(0,0,0,.13);overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s,box-shadow .35s}
+.research-step:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.0;background:radial-gradient(circle at 15% 0%,rgba(168,85,247,.2),transparent 68%);transition:opacity .35s}
+.research-step:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#a78bfa,#22d3ee,transparent);opacity:0;transform:scaleX(.35);transition:opacity .35s,transform .5s}
+.research-step-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.05rem}
+.research-number{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--cyan2);font-weight:700}
+.research-symbol{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(168,85,247,.11);border:1px solid rgba(168,85,247,.2);color:#c4b5fd;font-size:1.25rem;line-height:1}
+.research-step h3{font-size:.98rem;line-height:1.35;margin:0 0 .55rem;color:var(--text);font-weight:700}
+.research-step p{font-size:.77rem;line-height:1.7;color:var(--muted);margin:0 0 .9rem}
+.research-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.research-tags span{font-family:var(--mono);font-size:.57rem;color:var(--muted2);padding:.25rem .45rem;border:1px solid rgba(255,255,255,.075);border-radius:5px;background:rgba(255,255,255,.025)}
+.research-step:hover{transform:translateY(-6px);border-color:rgba(168,85,247,.42);box-shadow:0 16px 38px rgba(0,0,0,.3),0 0 25px rgba(124,58,237,.12)}
+.research-step:hover:before,.research-step:hover:after{opacity:1}
+.research-step:hover:after{transform:scaleX(1)}
+.research-step{animation:researchStepPulse 8s ease-in-out infinite;animation-delay:calc(var(--step-index)*1s)}
+.research-step:nth-child(4n+2){--step-color:rgba(34,211,238,.5)}
+.research-step:nth-child(4n+3){--step-color:rgba(16,185,129,.5)}
+.research-step:nth-child(4n){--step-color:rgba(236,72,153,.5)}
+@keyframes researchStepPulse{0%,9%,100%{border-color:rgba(255,255,255,.085);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 10px 28px rgba(0,0,0,.13)}3%,7%{border-color:var(--step-color);box-shadow:0 0 0 1px rgba(168,85,247,.08),0 0 24px rgba(124,58,237,.15),0 14px 30px rgba(0,0,0,.24)}}
+@keyframes researchFlow{0%{transform:translateX(-120%)}100%{transform:translateX(380%)}}
+.research-foot{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin-top:1.15rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;color:var(--muted2)}
+.research-live-dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px rgba(52,211,153,.75);animation:researchDot 1.8s ease-in-out infinite}
+.research-foot-divider{color:var(--cyan2)}
+@keyframes researchDot{50%{opacity:.35;transform:scale(.75)}}
+@media(max-width:1050px){.research-step-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.research-progress-line{display:none}}
+@media(max-width:560px){.research-step-grid{grid-template-columns:1fr;gap:.75rem}.research-step{min-height:0;padding:1rem}.research-step-top{margin-bottom:.7rem}.research-step p{max-width:48ch}.research-foot{font-size:.52rem;line-height:1.8}}
+@media(prefers-reduced-motion:reduce){.research-step,.research-progress-line span,.research-live-dot{animation:none!important;transition:none!important}.research-step:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -943,28 +978,67 @@ html.cursor-active #cursor-glow{opacity:1}
 <!-- ═══ RESEARCH METHODOLOGY ═══ -->
 <!-- New section. Generic process description (not personal data), safe to state as fact. -->
 <!-- Reuses .hof-chip/.cdot from the Hall of Fame marquee strip — zero new CSS. -->
-<section id="methodology" class="sec rev" aria-label="Research Methodology">
-<div class="sh"><div class="st">Process</div><h2>Research <em>Methodology</em></h2></div>
-<p class="hof-intro">The pipeline every finding on this page passes through before it becomes a Hall of Fame entry, certificate, or GitHub Security Advisory.</p>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem">
-  <span class="hof-chip"><span class="cdot" style="background:#a855f7;box-shadow:0 0 7px #a855f7"></span>Recon</span>
-  <span style="color:var(--muted2);font-family:var(--mono);font-size:.8rem">→</span>
-  <span class="hof-chip"><span class="cdot" style="background:#06b6d4;box-shadow:0 0 7px #06b6d4"></span>Enumeration</span>
-  <span style="color:var(--muted2);font-family:var(--mono);font-size:.8rem">→</span>
-  <span class="hof-chip"><span class="cdot" style="background:#22d3ee;box-shadow:0 0 7px #22d3ee"></span>Analysis</span>
-  <span style="color:var(--muted2);font-family:var(--mono);font-size:.8rem">→</span>
-  <span class="hof-chip"><span class="cdot" style="background:#10b981;box-shadow:0 0 7px #10b981"></span>Validation</span>
-  <span style="color:var(--muted2);font-family:var(--mono);font-size:.8rem">→</span>
-  <span class="hof-chip"><span class="cdot" style="background:#f59e0b;box-shadow:0 0 7px #f59e0b"></span>Proof of Concept</span>
-  <span style="color:var(--muted2);font-family:var(--mono);font-size:.8rem">→</span>
-  <span class="hof-chip"><span class="cdot" style="background:#ec4899;box-shadow:0 0 7px #ec4899"></span>Responsible Disclosure</span>
-  <span style="color:var(--muted2);font-family:var(--mono);font-size:.8rem">→</span>
-  <span class="hof-chip"><span class="cdot" style="background:#7c3aed;box-shadow:0 0 7px #7c3aed"></span>Vendor Validation</span>
-  <span style="color:var(--muted2);font-family:var(--mono);font-size:.8rem">→</span>
-  <span class="hof-chip"><span class="cdot" style="background:#e879f9;box-shadow:0 0 7px #e879f9"></span>Fix</span>
-  <span style="color:var(--muted2);font-family:var(--mono);font-size:.8rem">→</span>
-  <span class="hof-chip"><span class="cdot" style="background:#eab308;box-shadow:0 0 7px #eab308"></span>Recognition</span>
-</div>
+<section id="methodology" class="sec rev research-approach" aria-label="My Research Approach">
+  <div class="sh">
+    <div class="st">Research Framework</div>
+    <h2>My <em>Research Approach</em></h2>
+  </div>
+  <p class="hof-intro research-lead">A structured, impact-driven security testing workflow — from understanding the attack surface to responsible disclosure and verified remediation. Every test is performed within authorized scope.</p>
+
+  <div class="research-progress" aria-label="Eight-stage security research workflow">
+    <div class="research-progress-line"><span></span></div>
+    <div class="research-step-grid">
+      <article class="research-step" style="--step-index:0">
+        <div class="research-step-top"><span class="research-number">01</span><span class="research-symbol">⌖</span></div>
+        <h3>Scope &amp; Reconnaissance</h3>
+        <p>Understand program rules, define the authorized scope, and gather initial intelligence.</p>
+        <div class="research-tags"><span>Scope review</span><span>OSINT</span></div>
+      </article>
+      <article class="research-step" style="--step-index:1">
+        <div class="research-step-top"><span class="research-number">02</span><span class="research-symbol">◎</span></div>
+        <h3>Asset Discovery</h3>
+        <p>Identify in-scope domains, subdomains, applications, APIs, and exposed services.</p>
+        <div class="research-tags"><span>Subdomains</span><span>Technology stack</span></div>
+      </article>
+      <article class="research-step" style="--step-index:2">
+        <div class="research-step-top"><span class="research-number">03</span><span class="research-symbol">⌘</span></div>
+        <h3>Attack Surface Mapping</h3>
+        <p>Map endpoints, parameters, authentication flows, roles, and trust boundaries.</p>
+        <div class="research-tags"><span>Endpoints</span><span>Access control</span></div>
+      </article>
+      <article class="research-step" style="--step-index:3">
+        <div class="research-step-top"><span class="research-number">04</span><span class="research-symbol">⌁</span></div>
+        <h3>Hypothesis &amp; Testing</h3>
+        <p>Develop test cases and assess realistic vulnerability classes with controlled testing.</p>
+        <div class="research-tags"><span>OWASP</span><span>Manual testing</span></div>
+      </article>
+      <article class="research-step" style="--step-index:4">
+        <div class="research-step-top"><span class="research-number">05</span><span class="research-symbol">◉</span></div>
+        <h3>Impact Validation</h3>
+        <p>Reproduce the behavior, verify security impact, and rule out false positives.</p>
+        <div class="research-tags"><span>Reproduction</span><span>Impact analysis</span></div>
+      </article>
+      <article class="research-step" style="--step-index:5">
+        <div class="research-step-top"><span class="research-number">06</span><span class="research-symbol">▤</span></div>
+        <h3>Evidence &amp; Reporting</h3>
+        <p>Prepare a minimal proof of concept, clear evidence, and actionable remediation guidance.</p>
+        <div class="research-tags"><span>PoC</span><span>CVSS</span></div>
+      </article>
+      <article class="research-step" style="--step-index:6">
+        <div class="research-step-top"><span class="research-number">07</span><span class="research-symbol">↗</span></div>
+        <h3>Responsible Disclosure</h3>
+        <p>Submit findings through the approved channel and coordinate with the security team.</p>
+        <div class="research-tags"><span>Disclosure</span><span>Coordination</span></div>
+      </article>
+      <article class="research-step" style="--step-index:7">
+        <div class="research-step-top"><span class="research-number">08</span><span class="research-symbol">✓</span></div>
+        <h3>Remediation &amp; Learning</h3>
+        <p>Review the fix where possible, retest safely, and document the lessons learned.</p>
+        <div class="research-tags"><span>Retesting</span><span>Recognition</span></div>
+      </article>
+    </div>
+  </div>
+  <div class="research-foot"><span class="research-live-dot"></span><span>CONTINUOUS PROCESS</span><span class="research-foot-divider">/</span><span>ETHICAL · EVIDENCE-BASED · IMPACT-FOCUSED</span></div>
 </section>
 
 <!-- ═══ HALL OF FAME ═══ -->
