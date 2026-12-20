@@ -990,10 +990,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     </div>
 
     <div class="stats-bar rev">
-      <div class="sc"><span class="si">🛡️</span><span class="sn">Web &amp; API</span><span class="sl">Research Focus</span></div>
-      <div class="sc"><span class="si">🧭</span><span class="sn">OSINT</span><span class="sl">Reconnaissance</span></div>
-      <div class="sc"><span class="si">⚙️</span><span class="sn">BrahmastraX</span><span class="sl">Builder</span></div>
-      <div class="sc"><span class="si">🤝</span><span class="sn">Ethical</span><span class="sl">Disclosure</span></div>
+      <div class="sc"><span class="sn">Web &amp; API</span><span class="sl">Research Focus</span></div>
+      <div class="sc"><span class="sn">OSINT</span><span class="sl">Reconnaissance</span></div>
+      <div class="sc"><span class="sn">BrahmastraX</span><span class="sl">Builder</span></div>
+      <div class="sc"><span class="sn">Ethical</span><span class="sl">Disclosure</span></div>
     </div>
   </div>
 
@@ -2354,5 +2354,30 @@ footer{background:#101710!important;border-top:1px solid #42543a!important;color
 @media(prefers-reduced-motion:reduce){:is(.hof-logo,.clk-i,.highlight-icon,.skill-icon,.research-symbol,.ctf-icon,.nav-logo),:is(.hof-logo,.clk-i,.highlight-icon,.skill-icon,.research-symbol,.ctf-icon) :is(img,svg){transition:none!important;transform:none!important}}
 </style>
 <style id="ptn-hero-flight-profile">.ptn-live-links{display:none!important}.ptn-flight-trail{stroke-dasharray:15 85;animation:ptnFlight 3.8s linear infinite;filter:drop-shadow(0 0 5px #BAFF45)}.ptn-flight-dot{filter:drop-shadow(0 0 6px #BAFF45)}@keyframes ptnFlight{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}#home .profile-outer{perspective:700px;transform-style:preserve-3d;transition:transform .4s ease!important}#home .profile-img-wrap{border:2px solid #BAFF45!important;box-shadow:0 6px 0 #354d24,0 12px 25px #0009,0 0 22px #BAFF4540!important;transition:transform .4s ease,box-shadow .4s ease!important}#home .profile-img{transition:transform .4s ease!important;object-position:center!important}#home .profile-glow{background:conic-gradient(from 0deg,#BAFF45,#284b20,#72f3e1,#BAFF45)!important;opacity:.65!important}@media(hover:hover) and (pointer:fine){#home .profile-outer:hover .profile-img-wrap{transform:rotateY(-13deg) rotateX(9deg) translateY(-5px) scale(1.08)!important;box-shadow:0 8px 0 #354d24,0 15px 30px #0009,0 0 35px #BAFF4577!important}#home .profile-outer:hover .profile-img{transform:scale(1.035)!important}}@media(prefers-reduced-motion:reduce){.ptn-flight-trail{animation:none!important}.ptn-flight-dot{display:none!important}#home .profile-outer,#home .profile-img-wrap,#home .profile-img{transition:none!important;transform:none!important}}</style>
+<style id="ptn-hero-social-stats-refinement">
+/* Profile: keep subtle border but remove raised/floating shadow and hover lift. */
+#home .profile-outer,#home .profile-img-wrap,#home .profile-img{transform:none!important;translate:none!important;scale:1!important}
+#home .profile-img-wrap,#home .profile-outer:hover .profile-img-wrap{box-shadow:none!important;transform:none!important;translate:none!important;scale:1!important;border:2px solid #BAFF45!important}
+#home .profile-glow{display:none!important}
+#home .profile-outer:hover .profile-img{transform:none!important}
+/* Identical hacker-style treatment for all five social links */
+#home .soc-row{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+#home .soc-row .soc-card{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:42px!important;padding:10px 15px!important;white-space:nowrap!important;color:#dce9d6!important;-webkit-text-fill-color:#dce9d6!important;background:#182619!important;background-image:none!important;border:1px solid #628747!important;border-radius:4px!important;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))!important;box-shadow:inset 3px 0 #BAFF45!important;filter:none!important;transform:none!important;translate:none!important;scale:1!important;text-decoration:none!important;transition:background .22s,border-color .22s,color .22s,box-shadow .22s!important}
+#home .soc-row .soc-card svg{width:17px!important;height:17px!important;flex-shrink:0!important;color:#BAFF45!important;fill:currentColor!important}
+#home .soc-row .soc-card::before,#home .soc-row .soc-card::after{content:none!important;display:none!important}
+#home .soc-row .soc-card:hover,#home .soc-row .soc-card:focus-visible{background:#2a3c20!important;background-image:none!important;color:#BAFF45!important;-webkit-text-fill-color:#BAFF45!important;border-color:#BAFF45!important;box-shadow:inset 3px 0 #BAFF45,0 0 13px #BAFF4533!important;transform:none!important;translate:none!important;scale:1!important;filter:none!important}
+#home .soc-row .soc-card:active{background:#324721!important;transform:none!important;translate:none!important;scale:1!important}
+#home .soc-row .soc-card:focus-visible{outline:2px solid #BAFF45!important;outline-offset:3px!important}
+/* Four research descriptors: no icons, clear hierarchy, consistent site palette. */
+#home .stats-bar.rev{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#home .stats-bar.rev .sc{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;text-align:left!important;gap:6px!important;min-width:0!important;min-height:96px!important;padding:17px 19px!important;background:linear-gradient(145deg,#192a1a,#101710)!important;border:1px solid #425b36!important;border-left:3px solid #BAFF45!important;border-radius:7px!important;box-shadow:none!important;transform:none!important}
+#home .stats-bar.rev .sc:hover{transform:none!important;border-color:#BAFF45!important;box-shadow:inset 0 0 17px #BAFF4510!important;background:#1c2b1b!important}
+#home .stats-bar.rev .sc::after{display:none!important}
+#home .stats-bar.rev .si{display:none!important}
+#home .stats-bar.rev .sn{display:block!important;width:100%!important;max-width:100%!important;font-family:inherit!important;font-size:clamp(1.04rem,1.6vw,1.45rem)!important;font-weight:800!important;line-height:1.3!important;letter-spacing:-.02em!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#BAFF45!important;-webkit-text-fill-color:#BAFF45!important;text-shadow:none!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;overflow:visible!important}
+#home .stats-bar.rev .sl{display:block!important;color:#d3decf!important;font-size:.69rem!important;line-height:1.4!important;letter-spacing:.07em!important;text-transform:uppercase!important;white-space:normal!important;overflow-wrap:normal!important}
+@media(max-width:460px){#home .stats-bar.rev{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}#home .stats-bar.rev .sc{padding:13px 11px!important;min-height:94px!important}#home .stats-bar.rev .sn{font-size:clamp(.93rem,3.35vw,1.12rem)!important;letter-spacing:-.035em!important}#home .stats-bar.rev .sl{font-size:.62rem!important;letter-spacing:.02em!important}}
+@media(prefers-reduced-motion:reduce){#home .soc-row .soc-card{transition:none!important}}
+</style>
 </body>
 </html>
