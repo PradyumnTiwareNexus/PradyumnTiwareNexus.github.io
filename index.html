@@ -1016,7 +1016,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <section style="display:flex!important;flex-direction:column;align-items:center!important;text-align:center;width:100%;box-sizing:border-box" id="who-is-pradyumntiwarenexus" class="sec rev" aria-label="Who is PradyumnTiwareNexus?" itemscope itemtype="https://schema.org/Person" style="display:flex!important;flex-direction:column!important;align-items:center!important;width:100%;text-align:center!important">
 <div class="sh" style="width:100%;text-align:center!important;margin:0 auto 2rem!important;padding:0!important;border:0!important">
   <div class="st" style="justify-content:center!important">Identity</div>
-  <h2>Who is <em>PradyumnTiwareNexus?</em></h2>
+  <h2 class="identity-typing">Who is <em>PradyumnTiwareNexus?</em><span class="identity-caret" aria-hidden="true"></span></h2>
 </div>
 <div class="gc" style="width:min(100%,1000px)!important;max-width:1000px!important;margin:0 auto!important;align-self:center!important;text-align:center!important">
   <div class="gc-inner" style="padding:2rem 2.2rem">
@@ -2183,5 +2183,19 @@ try{
 @media(hover:hover) and (pointer:fine){#who-is-pradyumntiwarenexus .gc:hover{transform:perspective(1400px) translateY(-8px) rotateX(1.5deg)!important;border-color:#00ffc6!important;box-shadow:0 8px 0 #0c4036,0 24px 60px #0009,0 0 40px #00ffc633!important}}
 @media(prefers-reduced-motion:reduce){#who-is-pradyumntiwarenexus .gc:hover{transform:none!important}}
 </style>
+<style id="identity-compact-right">
+#who-is-pradyumntiwarenexus .sh{width:100%;max-width:1000px;margin:0 auto 1rem!important;text-align:right!important}
+#who-is-pradyumntiwarenexus .st{justify-content:flex-end!important}
+#who-is-pradyumntiwarenexus .gc-inner{padding:clamp(1.1rem,3vw,2rem)!important}
+#who-is-pradyumntiwarenexus .gc-inner p{margin:0 auto .65rem!important;line-height:1.65!important;text-align:left!important;max-width:none!important}
+#who-is-pradyumntiwarenexus .gc-inner p:last-of-type{margin-bottom:0!important}
+#who-is-pradyumntiwarenexus .id-badges{margin-top:1rem!important;gap:9px!important}
+.identity-caret{display:inline-block;width:2px;height:.85em;background:#00ffc6;margin-left:5px;vertical-align:baseline;animation:identityBlink .8s step-end infinite}
+@keyframes identityBlink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.identity-caret{display:none}}
+</style>
+<script>
+(function(){const h=document.querySelector('#who-is-pradyumntiwarenexus .identity-typing');if(!h||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const plain=h.firstChild,em=h.querySelector('em');if(!plain||!em)return;const a=plain.textContent,b=em.textContent;const observer=new IntersectionObserver(function(entries){if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();let i=0;function tick(){i++;plain.textContent=a.slice(0,i);em.textContent=b.slice(0,Math.max(0,i-a.length));if(i<a.length+b.length)setTimeout(tick,42)}tick()},{threshold:.2});observer.observe(h)})();
+</script>
 </body>
 </html>
