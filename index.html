@@ -1211,7 +1211,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <!-- ═══ HALL OF FAME ═══ -->
 <section id="hof" class="sec rev" aria-label="Hall of Fame — Bug Bounty Recognitions">
-<div class="sh"><div class="st">Recognition</div><h2>🏆 Hall of Fame</h2></div>
+<div class="sh"><div class="st">Recognition</div><h2>Hall of Fame</h2></div>
 <p class="hof-intro">Official Hall of Fame acknowledgements earned through responsible disclosure — from global automotive giants and space agencies to cybersecurity leaders. Private-program findings have also resulted in rewards, with organization details kept confidential. <strong>Every disclosure. Coordinated. Ethical. Impactful.</strong></p>
 <div class="hof-grid">
 
@@ -1541,7 +1541,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </section>
 
 <section id="certs" class="sec rev" aria-label="Appreciation Letters and Security Certificates">
-<div class="sh"><div class="st">Recognition</div><h2>📜 Appreciation &amp; Certificates</h2></div>
+<div class="sh"><div class="st">Recognition</div><h2>Appreciation &amp; Certificates</h2></div>
 <p class="hof-intro">Letters of appreciation, responsible disclosure certificates, and acknowledgement pages issued directly by organizations for reported findings.</p>
 <div class="hof-grid">
 
@@ -2227,5 +2227,17 @@ try{
 @media(max-width:600px){.hero-name .g{font-size:clamp(.85rem,5vw,1.8rem)!important}.hof-logo{width:60px!important;height:60px!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}:is(.highlight-card,.skill-panel,.research-step,.hof-card,.clk,.term,.ii,.at,.gc,.prj,.ctf-card):hover{transform:none!important}}
 </style>
+<style id="nexus-heading-nav-v4">
+.nav-links li a{display:inline-flex!important;align-items:center;justify-content:center;padding:.55rem .7rem!important;border:1px solid #28584f!important;border-radius:8px!important;background:linear-gradient(145deg,#1b3735,#101d25)!important;color:#e2fff8!important;box-shadow:0 3px 0 #071d19,0 6px 12px #0006!important;transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important;white-space:nowrap}
+.nav-links{gap:8px!important}
+@media(hover:hover) and (pointer:fine){.nav-links li a:hover{transform:translateY(-4px)!important;background:linear-gradient(145deg,#236b58,#153b34)!important;border-color:#00ffc6!important;box-shadow:0 6px 0 #0b3329,0 0 18px #00ffc65c!important;color:#fff!important}}
+.nav-links li a:active{transform:translateY(2px)!important;box-shadow:0 1px 0 #071d19!important}
+.nexus-heading-caret{display:inline-block;width:2px;height:.85em;margin-left:5px;background:#00ffc6;vertical-align:baseline;animation:nexusHeadingBlink .7s step-end infinite}
+@keyframes nexusHeadingBlink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.nexus-heading-caret{display:none}.nav-links li a{transition:none!important}}
+</style>
+<script id="nexus-heading-typing-v4">
+(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const headings=document.querySelectorAll('main .sh h2:not(.identity-typing)');const obs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;const h=entry.target;obs.unobserve(h);const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);const parts=[];while(walker.nextNode()){const node=walker.currentNode;parts.push({node,chars:Array.from(node.textContent)})}const full=parts.map(p=>p.chars.join('')).join('');if(!full)return;h.setAttribute('aria-label',full);const height=h.getBoundingClientRect().height;h.style.minHeight=height+'px';const caret=document.createElement('span');caret.className='nexus-heading-caret';caret.setAttribute('aria-hidden','true');h.appendChild(caret);let i=0;const total=parts.reduce((n,p)=>n+p.chars.length,0);function tick(){let left=i;for(const p of parts){p.node.textContent=p.chars.slice(0,Math.max(0,left)).join('');left-=p.chars.length}if(i++<total)setTimeout(tick,45);else{caret.remove();h.style.minHeight=''}}tick()})},{threshold:.15});headings.forEach(h=>obs.observe(h))})();
+</script>
 </body>
 </html>
