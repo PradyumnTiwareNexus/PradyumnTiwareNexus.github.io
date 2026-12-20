@@ -11,7 +11,7 @@
 <meta name="author" content="Pradyumn Tiwari (PradyumnTiwareNexus)"/>
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
 <meta name="googlebot" content="index, follow"/>
-<meta name="theme-color" content="#080b16"/>
+<meta name="theme-color" content="#080d14"/>
 <meta name="color-scheme" content="dark"/>
 <meta name="geo.region" content="IN"/>
 <meta name="geo.country" content="India"/>
@@ -865,6 +865,42 @@ footer{border-top:1px solid var(--line);background:rgba(6,10,20,.65);padding:1.7
 .fl-label{display:block;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+<style id="nexus-cyber-redesign">
+:root{--bg:#080d14;--purple:#7054bd;--purple2:#a78bfa;--purple3:#c4b5fd;--cyan:#00b99b;--cyan2:#00ffc6;--cyan3:#99ffe5;--green:#00ffc6;--text:#f1f5f9;--muted:#a4b5c5;--muted2:#8296a9;--font:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+body{background:radial-gradient(ellipse at 85% 5%,#102c2b 0,transparent 38%),#080d14;font-family:var(--font);cursor:auto}
+body::before{background-image:linear-gradient(#00ffc60b 1px,transparent 1px),linear-gradient(90deg,#00ffc60b 1px,transparent 1px);background-size:48px 48px;opacity:.8;mask-image:linear-gradient(#000,transparent 90%)}
+#cur,#cur-ring,#cursor-glow{display:none!important}html body,html body a,html body button{cursor:auto}html body a,html body button{cursor:pointer}
+.orb1{background:#00ffc610}.orb2{background:#38bdf811}.orb3{background:#8b5cf610}
+nav{background:#080d14e8;border-bottom:1px solid #00ffc62b;box-shadow:0 8px 40px #0005;gap:1rem}
+.nav-logo{display:inline-flex;align-items:center;gap:.65rem;flex-shrink:0;color:#00ffc6;-webkit-text-fill-color:currentColor;background:none;font-family:'Orbitron',var(--mono);letter-spacing:.08em;font-weight:800}
+.nexus-brand-mark{width:38px;height:38px;filter:drop-shadow(0 0 8px #00ffc64d);transition:transform .35s,filter .35s}
+.nav-logo:hover .nexus-brand-mark{transform:rotate(-12deg) scale(1.12);filter:drop-shadow(0 0 14px #00ffc6)}
+.hero-name,.sh h2{font-family:'Orbitron',var(--font);letter-spacing:-.035em}
+.hero-name{font-size:clamp(2rem,4.6vw,4.4rem);line-height:1.16;overflow-wrap:anywhere}
+.hero-name .g,.sh h2 em{background:linear-gradient(110deg,#00ffc6,#38bdf8);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-desc{font-size:1rem;line-height:1.8;color:#b4c5d4}
+.hero-wrap{gap:clamp(1.4rem,4vw,4rem)}
+.hero-badge{border-color:#00ffc65c;color:#00ffc6}
+.profile-img-wrap{border-color:#00ffc6;box-shadow:0 0 28px #00ffc63b}
+.sec{border-top:1px solid #00ffc619;padding-block:clamp(3rem,7vw,6rem)}
+.sh{position:relative;padding-left:1rem;border-left:3px solid #00ffc6}
+.st{color:#00ffc6;opacity:1}
+.gc,.hof-card,.ctf-card,.sc,.term,.clk,.highlight-card,.skill-panel,.research-step,.prj,.cert-row{background:linear-gradient(145deg,#14232e,#0c141e);border:1px solid #28434a;border-radius:16px;box-shadow:0 8px 24px #0004;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+@media(hover:hover) and (pointer:fine){.gc:hover,.hof-card:hover,.ctf-card:hover,.sc:hover,.term:hover,.clk:hover,.highlight-card:hover,.skill-panel:hover,.research-step:hover,.prj:hover,.cert-row:hover{transform:perspective(900px) translateY(-6px) rotateX(2deg);border-color:#00ffc699;box-shadow:0 18px 38px #0008,0 0 24px #00ffc61a}}
+.btn-primary,.btn-ghost,.nav-cta,.hof-btn,.cert-tab,.ctf-tab,.soc-card,.pl{border-radius:9px;border:1px solid #00ffc65c;box-shadow:0 4px 0 #16443d,0 9px 18px #0005;transition:translate .18s,box-shadow .18s,background .18s,border-color .18s;position:relative}
+.btn-primary{background:linear-gradient(135deg,#00ffc6,#38bdf8);color:#041812;font-weight:800;border-color:#a1ffe9}
+.btn-ghost,.nav-cta{background:#10231f;color:#99ffe5}
+@media(hover:hover){.btn-primary:hover,.btn-ghost:hover,.nav-cta:hover,.hof-btn:hover,.cert-tab:hover,.ctf-tab:hover,.soc-card:hover,.pl:hover{translate:0 -3px;box-shadow:0 7px 0 #16594c,0 12px 28px #00ffc633;border-color:#00ffc6}}
+.btn-primary:active,.btn-ghost:active,.nav-cta:active,.hof-btn:active,.cert-tab:active,.ctf-tab:active,.soc-card:active,.pl:active{translate:0 3px;box-shadow:0 1px 0 #16443d}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #00ffc6;outline-offset:4px}
+.hero-snapshot{border-top:2px solid #00ffc6}.secondary-snapshot{border-top-color:#38bdf8}
+.snapshot-code,.workflow-line span,.research-number{color:#00ffc6}
+@media(max-width:700px){.hero-name{font-size:clamp(1.75rem,7vw,3rem)}.nexus-brand-mark{width:30px;height:30px}.nav-logo{font-size:.7rem}.hero-wrap{gap:1.5rem}.sh h2{overflow-wrap:anywhere}.sec{padding-block:3rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rev{opacity:1!important;transform:none!important}}
+</style>
+
 </head>
 <body>
 <div id="nexus-scroll-progress" aria-hidden="true"><span></span></div>
@@ -876,7 +912,7 @@ footer{border-top:1px solid var(--line);background:rgba(6,10,20,.65);padding:1.7
 
 <a class="skip-link" href="#main-content">Skip to content</a>
 <nav aria-label="Main navigation">
-  <a class="nav-logo" href="#home" aria-label="Pradyumn Tiware Nexus — Home">PTN://NEXUS</a>
+  <a class="nav-logo" href="#home" aria-label="Pradyumn Tiware Nexus — Home"><svg class="nexus-brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 44 13v22L24 46 4 35V13Z" fill="#102923" stroke="#00ffc6" stroke-width="1.5"/><path d="M14 34V14l20 20V14" fill="none" stroke="#00ffc6" stroke-width="3.5" stroke-linejoin="round"/><circle cx="24" cy="5" r="2" fill="#38bdf8"/></svg><span>PTN://NEXUS</span></a>
   <ul class="nav-links" id="primary-nav" role="list">
     <li><a href="#about">About</a></li>
     <li><a href="#who-is-pradyumntiwarenexus">Identity</a></li>
