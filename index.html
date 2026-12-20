@@ -2158,5 +2158,17 @@ try{
 })();
 </script>
 
+<style id="nexus-depth-v2">
+:root{--depth-edge:#146253;--depth-glow:#00ffc650}
+:is(.btn-primary,.btn-ghost,.nav-cta,.nav-toggle,.hof-btn,.cert-tab,.ctf-tab,.soc-card,.pl,.hof-chip,.id-badge,button[type="submit"],#nexus-back-top){transition:translate .22s ease,scale .22s ease,box-shadow .22s ease,filter .22s ease,border-color .22s ease!important;box-shadow:0 5px 0 var(--depth-edge),0 10px 22px #0007!important;transform-style:preserve-3d}
+@media(hover:hover) and (pointer:fine){
+:is(.btn-primary,.btn-ghost,.nav-cta,.nav-toggle,.hof-btn,.cert-tab,.ctf-tab,.soc-card,.pl,.hof-chip,.id-badge,button[type="submit"],#nexus-back-top):hover{translate:0 -5px!important;scale:1.035;box-shadow:0 9px 0 var(--depth-edge),0 18px 35px #0009,0 0 25px var(--depth-glow)!important;filter:brightness(1.16);border-color:#00ffc6!important}
+.nav-links a:hover{color:#00ffc6!important;text-shadow:0 0 12px #00ffc6;translate:0 -2px}
+:is(.gc,.hof-card,.ctf-card,.sc,.term,.clk,.highlight-card,.skill-panel,.research-step,.prj,.cert-row):hover{transform:perspective(1000px) translateY(-9px) rotateX(4deg) rotateY(-2deg)!important;box-shadow:0 9px 0 #091a20,0 24px 48px #000a,0 0 28px #00ffc62b!important;border-color:#00ffc6!important}
+}
+:is(.btn-primary,.btn-ghost,.nav-cta,.nav-toggle,.hof-btn,.cert-tab,.ctf-tab,.soc-card,.pl,.hof-chip,.id-badge,button[type="submit"],#nexus-back-top):active{translate:0 4px!important;scale:.98;box-shadow:0 1px 0 var(--depth-edge)!important}
+:is(.gc,.hof-card,.ctf-card,.sc,.term,.clk,.highlight-card,.skill-panel,.research-step,.prj,.cert-row){box-shadow:0 5px 0 #091a20,0 14px 30px #0006,inset 0 1px 0 #ffffff12!important;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important} :is(.gc,.hof-card,.ctf-card,.sc,.term,.clk,.highlight-card,.skill-panel,.research-step,.prj,.cert-row):hover{transform:none!important}button,a{translate:none!important;scale:none!important}}
+</style>
 </body>
 </html>
