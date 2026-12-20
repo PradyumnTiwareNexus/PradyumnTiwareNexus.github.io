@@ -997,7 +997,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     </div>
   </div>
 
-  <aside class="hero-right rev" aria-label="Research focus">
+  <aside class="hero-right rev" aria-label="Research focus"><div class="ptn-orbit" aria-hidden="true"><svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="ptnOcean" cx=".35" cy=".3"><stop stop-color="#164c59"/><stop offset="1" stop-color="#07131c"/></radialGradient><pattern id="ptnDots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#b5f85b"/></pattern><clipPath id="ptnSphere"><circle cx="250" cy="250" r="173"/></clipPath><path id="ptnRing" d="M250 34a216 216 0 1 1 0 432a216 216 0 1 1 0-432"/></defs><circle cx="250" cy="250" r="230" fill="none" stroke="#aaff45" stroke-opacity=".4" stroke-dasharray="1 7"/><circle cx="250" cy="250" r="196" fill="none" stroke="#aaff45" stroke-opacity=".3"/><circle cx="250" cy="250" r="173" fill="url(#ptnOcean)" stroke="#50e8e5" stroke-width="2" class="ptn-sphere"/><g clip-path="url(#ptnSphere)" fill="none" stroke="#65c8d0" stroke-opacity=".25"><ellipse cx="250" cy="250" rx="125" ry="173"/><ellipse cx="250" cy="250" rx="60" ry="173"/><path d="M77 250h346M95 175q155 50 310 0M95 325q155 -50 310 0M140 115q110 35 220 0M140 385q110 -35 220 0"/></g><g clip-path="url(#ptnSphere)" fill="url(#ptnDots)"><path d="M105 139l43-29 58 9 28 30-18 27-33 9-12 35-28-15-9-30-29-12z M185 228l45 12 22 34-18 45-29 53-15-39 8-35-21-39z M260 130l40-18 60 18 48 32-14 31-48-6-28 29-28-13-18-32-29-10z M269 210l45 4 25 39-19 48-24 25-22-47-17-34z M355 308l45-12 26 29-17 26-45-5z"/></g><g stroke="#c4ff55" fill="none" stroke-width="1.5"><path d="M160 166Q250 70 345 166T320 305M160 166Q145 270 213 302M345 166Q410 210 390 320" stroke-dasharray="5 5"/><g fill="#c4ff55"><circle cx="160" cy="166" r="5"/><circle cx="345" cy="166" r="5"/><circle cx="320" cy="305" r="5"/><circle cx="213" cy="302" r="5"/><circle cx="390" cy="320" r="5"/></g></g><g class="ptn-ring-text"><text fill="#e8f8d4" font-size="15" letter-spacing="5" font-family="monospace"><textPath href="#ptnRing">BUG HUNTER · SECURITY RESEARCHER · RESPONSIBLE DISCLOSURE · </textPath></text></g></svg></div>
     <div class="gc hero-snapshot"><div class="gc-inner">
       <div class="snapshot-top"><span class="snapshot-pulse"></span><span class="card-title">Research Focus</span><span class="snapshot-code">PTN / 01</span></div>
       <p class="snapshot-lead">Find the signal.<br><em>Validate the impact.</em></p>
@@ -2239,5 +2239,29 @@ try{
 <script id="nexus-heading-typing-v4">
 (function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const headings=document.querySelectorAll('main .sh h2:not(.identity-typing)');const obs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;const h=entry.target;obs.unobserve(h);const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);const parts=[];while(walker.nextNode()){const node=walker.currentNode;parts.push({node,chars:Array.from(node.textContent)})}const full=parts.map(p=>p.chars.join('')).join('');if(!full)return;h.setAttribute('aria-label',full);const height=h.getBoundingClientRect().height;h.style.minHeight=height+'px';const caret=document.createElement('span');caret.className='nexus-heading-caret';caret.setAttribute('aria-hidden','true');h.appendChild(caret);let i=0;const total=parts.reduce((n,p)=>n+p.chars.length,0);function tick(){let left=i;for(const p of parts){p.node.textContent=p.chars.slice(0,Math.max(0,left)).join('');left-=p.chars.length}if(i++<total)setTimeout(tick,45);else{caret.remove();h.style.minHeight=''}}tick()})},{threshold:.15});headings.forEach(h=>obs.observe(h))})();
 </script>
+<style id="ptn-reference-theme">
+:root{--green:#baff45!important;--text:#f1f5ec!important;--muted:#bdc6ba!important;--muted2:#aeb9aa!important}
+body{background-color:#090e09!important;background-image:linear-gradient(#aaff4509 1px,transparent 1px),linear-gradient(90deg,#aaff4509 1px,transparent 1px)!important;background-size:48px 48px!important;color:#f1f5ec!important}
+nav{background:#101610f5!important;border-bottom:1px solid #536346!important}
+.hero-wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;gap:clamp(1rem,3vw,3rem)!important}
+.hero-name{color:#f1f5ec!important}.hero-name .g{color:#baff45!important;background:none!important;-webkit-text-fill-color:#baff45!important;font-size:clamp(1rem,3.5vw,3.5rem)!important}
+.hero-roles,.soc-label,.sh .st{color:#baff45!important}
+.hero-desc{color:#c2c9bf!important}
+.sh h2 em{background:none!important;color:#baff45!important;-webkit-text-fill-color:#baff45!important}
+.sh{border-color:#baff45!important}
+:is(.nav-links li a,.nav-cta,.btn-primary,.btn-ghost,.soc-card,.hof-btn,.highlight-card a,.stag,.research-tags span){background:linear-gradient(145deg,#252d24,#141a14)!important;border:1px solid #52634a!important;color:#f1f5ec!important;border-radius:2px!important;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));box-shadow:inset 0 -2px 0 #baff4577!important}
+:is(.nav-links li a,.nav-cta,.btn-primary,.btn-ghost,.soc-card,.hof-btn,.highlight-card a,.stag,.research-tags span):hover{background:#303d23!important;color:#baff45!important;border-color:#baff45!important;filter:drop-shadow(0 0 7px #baff4555)}
+:is(.highlight-card,.skill-panel,.research-step,.hof-card,.clk,.term,.ii,.at,.gc,.prj,.ctf-card){background:linear-gradient(145deg,#182019,#101610)!important;border-color:#394d32!important}
+:is(.highlight-card,.skill-panel,.research-step,.hof-card,.clk,.term,.ii,.at,.gc,.prj,.ctf-card):hover{border-color:#baff45!important;box-shadow:0 6px 0 #182a0c,0 15px 35px #0009,0 0 20px #baff4522!important}
+.ptn-orbit{width:100%;max-width:510px;margin:auto;filter:drop-shadow(0 0 18px #43d7d43b)}
+.ptn-orbit svg{width:100%;height:auto;display:block;overflow:visible}
+.ptn-sphere{filter:drop-shadow(0 0 12px #50e8e5)}
+.ptn-ring-text{transform-origin:250px 250px;animation:ptnOrbit 55s linear infinite}
+@keyframes ptnOrbit{to{transform:rotate(360deg)}}
+.hero-right .hero-snapshot{margin-top:12px}.hero-right .secondary-snapshot{margin-top:12px}
+@media(min-width:900px){.hero-right .hero-snapshot{display:none!important}}
+@media(max-width:899px){.hero-wrap{grid-template-columns:1fr!important}.ptn-orbit{max-width:380px}.hero-name .g{font-size:clamp(1rem,5vw,2.7rem)!important}}
+@media(prefers-reduced-motion:reduce){.ptn-ring-text{animation:none!important}}
+</style>
 </body>
 </html>
