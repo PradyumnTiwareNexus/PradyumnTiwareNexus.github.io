@@ -901,7 +901,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rev{opacity:1!important;transform:none!important}}
 </style>
 
-<style id="ptn-hof-page-view">html.ptn-hof-only main section[id]:not(#hof){display:none!important}html.ptn-hof-only #hof{display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;min-height:65vh;padding-top:clamp(90px,12vh,140px)!important}html.ptn-hof-only #hof .rev{opacity:1!important;transform:none!important;visibility:visible!important}</style><script>if(location.hash==='#hof')document.documentElement.classList.add('ptn-hof-only');</script></head>
+<style id="ptn-hof-page-view">html.ptn-hof-only main section[id]:not(#hof){display:none!important}html.ptn-hof-only #hof{display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;min-height:65vh;padding-top:clamp(90px,12vh,140px)!important}html.ptn-hof-only #hof .rev{opacity:1!important;transform:none!important;visibility:visible!important}</style><script>if(location.hash==='#hof')location.replace('hall-of-fame.html');</script></head>
 <body>
 <div id="nexus-scroll-progress" aria-hidden="true"><span></span></div>
 
@@ -917,7 +917,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <li><a href="#about">About</a></li>
     <li><a href="#who-is-pradyumntiwarenexus">Identity</a></li>
     <li><a href="#skills">Skills</a></li>
-    <li><a href="#hof">Hall of Fame</a></li>
+    <li><a href="hall-of-fame.html">Hall of Fame</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#ctf">CTF</a></li>
     <li><a href="#writeups">Writeups</a></li>
@@ -958,7 +958,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
     <div class="hero-btns">
       <a href="#projects" class="btn-primary">View Projects</a>
-      <a href="#hof" class="btn-ghost">Hall of Fame</a>
+      <a href="hall-of-fame.html" class="btn-ghost">Hall of Fame</a>
       <a href="#ctf" class="btn-ghost">CTF Writeups</a>
     </div>
 
@@ -1050,8 +1050,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <section id="achievements" class="sec rev" aria-label="Research Recognition">
 <div class="sh"><div class="st">Research Highlights</div><h2>Recognition &amp; <em>Impact</em></h2></div>
 <div class="highlight-grid">
-<article class="highlight-card"><span class="highlight-icon">🏆</span><div class="highlight-label">Hall of Fame</div><p>Public acknowledgements for responsible security research.</p><a href="#hof">Explore recognitions <span>↗</span></a></article>
-<article class="highlight-card"><span class="highlight-icon">💠</span><div class="highlight-label">Private Bounty Rewards</div><p>Rewarded findings from private programs, with confidential names withheld.</p><a href="#hof">Recognition details <span>↗</span></a></article>
+<article class="highlight-card"><span class="highlight-icon">🏆</span><div class="highlight-label">Hall of Fame</div><p>Public acknowledgements for responsible security research.</p><a href="hall-of-fame.html">Explore recognitions <span>↗</span></a></article>
+<article class="highlight-card"><span class="highlight-icon">💠</span><div class="highlight-label">Private Bounty Rewards</div><p>Rewarded findings from private programs, with confidential names withheld.</p><a href="hall-of-fame.html">Recognition details <span>↗</span></a></article>
 <article class="highlight-card"><span class="highlight-icon">📜</span><div class="highlight-label">Appreciation &amp; Certificates</div><p>Letters and certificates shared by organizations.</p><a href="#certs">View certificates <span>↗</span></a></article>
 <article class="highlight-card"><span class="highlight-icon">🧩</span><div class="highlight-label">Open Source Security</div><p>Security review and a maintainer-confirmed fix in an open-source project.</p><a href="#opensource">View contribution <span>↗</span></a></article>
 </div></section>
@@ -2398,5 +2398,5 @@ footer{background:#0c1323!important;border-color:#394767!important}footer a{colo
 
 <style id="rs-clean-artwork">#methodology .rs-cinematic{aspect-ratio:1190/472;min-height:0;background:#0c1323}#methodology .rs-cinematic>img{object-fit:contain;object-position:center;animation:none;filter:hue-rotate(105deg) saturate(.85)}#methodology .rs-room-tint{background:linear-gradient(90deg,transparent 94%,#0c132344)}#methodology .rs-room-sweep{opacity:.35}#methodology .research-studio{align-items:center}#methodology .research-console{margin:14px} @media(max-width:700px){#methodology .rs-cinematic{min-height:0}}</style>
 <style id="rs-live-vector-character">#methodology .research-scene{background:radial-gradient(ellipse at center,#30294d 0%,#0c1323 72%);padding:8px;min-width:0}#methodology .research-scene svg{width:100%;height:auto;display:block}#methodology .rs-head{transform-origin:320px 195px;animation:rsHeadMove 4s ease-in-out infinite}#methodology .rs-eyes{transform-box:fill-box;transform-origin:center;animation:rsBlink 4.8s infinite}#methodology .rs-hand{animation:rsType .32s alternate infinite ease-in-out}#methodology .rs-right{animation-delay:-.18s}#methodology .rs-keyboard rect{animation:rsKeyGlow .65s infinite alternate}#methodology .rs-radar{transform-origin:100px 104px;animation:rsRadar 3s linear infinite}#methodology .rs-monitor{animation:rsMonitorGlow 2s alternate infinite}#methodology .rs-screen-lines{animation:rsGlow 1s alternate infinite}@keyframes rsHeadMove{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.5deg) translateY(2px)}}@keyframes rsBlink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}@keyframes rsKeyGlow{from{opacity:.15}to{opacity:1}}@media(prefers-reduced-motion:reduce){#methodology .research-studio *{animation:none!important}}</style>
-<script id="ptn-hof-page-router">(()=>{const root=document.documentElement,originalTitle=document.title;function route(){const hof=location.hash==='#hof';const changed=root.classList.contains('ptn-hof-only')!==hof;root.classList.toggle('ptn-hof-only',hof);document.title=hof?'Hall of Fame | Pradyumn Tiware Nexus':originalTitle;if(hof){requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));}else if(changed){requestAnimationFrame(()=>{const target=document.getElementById(location.hash.slice(1)||'home');if(target)target.scrollIntoView({block:'start'});});}}document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]');if(!link||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const hash=link.getAttribute('href');if(hash==='#hof'||root.classList.contains('ptn-hof-only')){if(hash==='#')return;e.preventDefault();if(location.hash!==hash)history.pushState(null,'',hash);route();if(hash!=='#hof')requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView({block:'start'}));}},true);window.addEventListener('hashchange',route);window.addEventListener('popstate',route);route();})();</script></body>
+</body>
 </html>
